@@ -26,7 +26,7 @@ flowchart LR
   P0["Pass 0: flow_field_step.glsl (64x24x64 RGBA16F ping-pong)"] --> GF["Global rtd_flow_field (Texture3Drd)"]
   P0b["Pass 0b: smoke_mboit_splat.glsl (512x512 4-moment sum14 + b0)"] --> P2
   P0b --> P3
-  GF --> P2["Pass 2: volumetric_raymarch.glsl (Mixwell 48-brush RDF + Gabor LOD + MBOIT)"]
+  GF --> P2["Pass 2: volumetric_raymarch.glsl (Mixwell 48-brush swirl + gradient-offset SDF + Gabor LOD + MBOIT)"]
   P1["Pass 1: volumetric_tile_cull.glsl (16x16 tiles, 128-slot Bitonic sort)"] --> P2
   P2 --> P3["Pass 3: volumetric_composite.glsl (depth-normal smoke shadow + 3x3 upsample)"]
 ```
@@ -42,8 +42,6 @@ Because $d_{\text{norm}}$ increases monotonically outward, displacing $d_{\text{
 ![Volumetric smoke burst and jet plume showing Mixwell analytical vortex curl and Gabor cone-width octave detail](../media/volumetric-mixwell-smoke.webp)
 
 Pass 3 (`volumetric_composite.glsl`) evaluates MBOIT transmittance against screen-space depth and reconstructed world normals before tile early-out so overhead plumes cast soft directional sun shadows onto clear streets, buildings, and chassis underneath, then runs a `3 × 3` depth-aware bilateral upsample back onto the HDR scene buffer before tonemapping.
-
-![Close-up of a gradient-offset volumetric smoke and combustion plume rendered before tonemapping](../media/plume-closeup.webp)
 
 ## Blast Advection (`rtd_flow_field`) & Live Graphics Settings
 
