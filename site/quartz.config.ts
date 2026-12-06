@@ -33,9 +33,9 @@ const config: QuartzConfig = {
       fontOrigin: "local",
       cdnCaching: false,
       typography: {
-        title: "Monaspace Krypton",
-        header: "Monaspace Krypton",
-        body: "system-ui",
+        title: "JetBrains Mono",
+        header: "JetBrains Mono",
+        body: "Inter",
         code: "Monaspace Krypton",
       },
       colors: {
