@@ -23,10 +23,12 @@ node "${WORK}/GameCult-Quartz/scripts/build-site.mjs" build \
   --siteRoot "${WORK}/rtd-site" \
   --contentDir content \
   --overlayDir site \
-  --outputDir "${RELEASE_DIR}"
+  --outputDir "${WORK}/public"
 
-test -s "${RELEASE_DIR}/index.html"
-test -s "${RELEASE_DIR}/index.css"
+test -s "${WORK}/public/index.html"
+test -s "${WORK}/public/index.css"
+
+mv "${WORK}/public" "${RELEASE_DIR}"
 
 ln -sfn "${RELEASE_DIR}" "${CURRENT_LINK}"
 ACTIVE_TARGET="$(readlink -f "${CURRENT_LINK}")"

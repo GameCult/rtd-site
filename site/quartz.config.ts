@@ -1,4 +1,4 @@
-import { Fragment, h } from "preact"
+import { h } from "preact"
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 import { QuartzEmitterPlugin } from "./quartz/plugins/types"
@@ -8,13 +8,7 @@ const RtdMeta: QuartzEmitterPlugin = () => ({
   async *emit() {},
   async *partialEmit() {},
   externalResources: () => ({
-    additionalHead: [
-      () =>
-        h(Fragment, {}, [
-          h("meta", { name: "theme-color", content: "#0E1114" }),
-          h("meta", { name: "twitter:card", content: "summary_large_image" }),
-        ]),
-    ],
+    additionalHead: [() => h("meta", { name: "theme-color", content: "#0D100D" })],
   }),
 })
 
@@ -35,31 +29,31 @@ const config: QuartzConfig = {
       typography: {
         title: "JetBrains Mono",
         header: "JetBrains Mono",
-        body: "Inter",
+        body: "JetBrains Mono",
         code: "Monaspace Krypton",
       },
       colors: {
         lightMode: {
-          light: "#0E1114",
-          lightgray: "#1D252E",
-          gray: "#6E7D8C",
-          darkgray: "#C9D3DC",
-          dark: "#EBF0F5",
-          secondary: "#E09838",
-          tertiary: "#38C4D4",
-          highlight: "rgba(56, 196, 212, 0.12)",
-          textHighlight: "#E0983844",
+          light: "#0d100d",
+          lightgray: "#3e4638",
+          gray: "#989487",
+          darkgray: "#e4dfd2",
+          dark: "#e4dfd2",
+          secondary: "#9bb06a",
+          tertiary: "#44d9e8",
+          highlight: "rgba(155, 176, 106, 0.12)",
+          textHighlight: "#e08a4a44",
         },
         darkMode: {
-          light: "#0E1114",
-          lightgray: "#1D252E",
-          gray: "#6E7D8C",
-          darkgray: "#C9D3DC",
-          dark: "#EBF0F5",
-          secondary: "#E09838",
-          tertiary: "#38C4D4",
-          highlight: "rgba(56, 196, 212, 0.12)",
-          textHighlight: "#E0983844",
+          light: "#0d100d",
+          lightgray: "#3e4638",
+          gray: "#989487",
+          darkgray: "#e4dfd2",
+          dark: "#e4dfd2",
+          secondary: "#9bb06a",
+          tertiary: "#44d9e8",
+          highlight: "rgba(155, 176, 106, 0.12)",
+          textHighlight: "#e08a4a44",
         },
       },
     },

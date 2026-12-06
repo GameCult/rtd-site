@@ -16,5 +16,5 @@ Public site for [Rust to Dust](https://rtd.gamecult.org), built as a `GameCult-Q
 
 ## Status
 
-- **Live in this repo:** `GameCult-Quartz` Imperial Chrome overlay, self-hosted Monaspace Krypton font, progressive-enhancement Sion Lobby status bar (`/api/directory/servers`), and Yggdrasil release deploy script.
+- **Live in this repo:** `GameCult-Quartz` vector-only military HUD overlay, self-hosted Monaspace Krypton font, progressive-enhancement Sion Lobby status bar (`/api/directory/servers`), and Yggdrasil release deploy script.
 - **Scaffolded:** `content/Architecture/index.md` (six subsystem teardown slots) and `content/Lore/index.md` (stub for Weksa).
