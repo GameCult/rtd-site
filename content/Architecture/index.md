@@ -3,7 +3,7 @@ title: Architecture
 description: Engineering teardowns and captures for Rust to Dust subsystems.
 ---
 
-Six subsystem teardowns covering shipped systems on the live `RustToDust` engine stack (`Godot 4.7.2` Forward+ Vulkan, `Ymir.Box3D` rigid-body physics, `CultNet` multiplayer, and `HarfBuzz 15.2.0` `hb-gpu`) in build `rtd-20261206-edb25ed` (`278/278` Release xUnit tests passing, `0` Vulkan `--gpu-validation` errors).
+Six subsystem teardowns covering shipped systems on the live `RustToDust` engine stack (`Godot 4.7.2` Forward+ Vulkan, `Ymir.Box3D` rigid-body physics, `CultNet` multiplayer, and `HarfBuzz 15.2.0` `hb-gpu`) in build `rtd-20261206-35da8a5` (`278/278` Release xUnit tests passing, `0` Vulkan `--gpu-validation` errors).
 
 ## Shipped Subsystems
 
