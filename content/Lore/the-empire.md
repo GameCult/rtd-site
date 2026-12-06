@@ -5,7 +5,7 @@ description: How a galaxy-spanning reptilian empire absorbs Earth through beauty
 
 ## Conquest by Cultural Gravity
 
-Earth was brought into the imperial network through trade desks and broadcast relays rather than orbital bombardments or puppet governors. Centuries of craft across thousands of worlds have pushed imperial music, storytelling, ceremony, and mass entertainment far past anything a single planet can produce on its own. Because the beauty is real, assimilation arrives feeling like uplift and good taste. Parents watch their children pick up imperial slang while Earth's own traditions fade into quaint local color inside somebody else's civilization.
+Earth entered the imperial network through trade desks and broadcast relays. Centuries of craft across thousands of worlds have pushed imperial music, storytelling, ceremony, and mass entertainment far past anything a single planet can produce on its own. Because the beauty is real, assimilation arrives feeling like uplift and good taste. Parents watch their children pick up imperial slang while Earth's own traditions fade into quaint local color inside somebody else's civilization.
 
 Most absorbed species settle quietly into being governed or entertained. Humans turned out to be livelier: they recognize great work, reach for it clumsily, and argue back. The empire genuinely respects the attempt. Even angry human defiance—rants on alien panel shows, doomed artifact heists, improvised violence—plays on imperial television as proof of raw passion and promise. Anything staged for an audience folds right back into imperial entertainment. What slips past absorption are ordinary habits nobody films: neighbors repairing broken tools together, teaching a craft, cooking, keeping old songs alive because the room wants to sing.
 
@@ -23,9 +23,9 @@ Going out unpainted is a serious breach by default—a visible refusal to cultiv
 
 ## How the Broadcast Reads Humanity
 
-When imperial television airs a human match, its commentators judge every weld, ambush, and panic maneuver through that same aesthetic lens. On screen, the English captions carry the imperial booth's verdict rather than flat sports statistics. When one contender ambushes another with a light weapon, the broadcast feed reads: *"a charming low-tool eviction — the crowd appreciates the sincerity."*
+When imperial television airs a human match, its commentators judge every weld, ambush, and panic maneuver through that same aesthetic lens. On screen, the English captions carry the imperial booth's verdict straight over the action. When one contender ambushes another with a light weapon, the broadcast feed reads: *"a charming low-tool eviction — the crowd appreciates the sincerity."*
 
-> *Note on naming:* The empire, its reptilian people, and their language remain unnamed here while their own tongue is being built; their real names will come from that language's own words rather than English sci-fi placeholders.
+> *Note on naming:* The empire's language is still in development, so the empire, its reptilian people, and their tongue stay unnamed here until those names can come directly from that language.
 
 ---
 

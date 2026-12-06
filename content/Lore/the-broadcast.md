@@ -3,7 +3,7 @@ title: The Broadcast & The Ring
 description: Twelve contenders, fifty-six imperial spectators on the shrinking rim, and the arenas of Rust to Dust.
 ---
 
-To the empire, the arena is prime-time television rather than a war for Earth's future—part talent scout, part safari, and part showcase for an off-world gallery curious to see what humans can pull off in welded iron.
+To the empire, the arena is prime-time television—talent scouting and safari rolled into one, staged for an off-world gallery curious to see what humans can pull off in welded iron.
 
 ## Orbital Insertion and Equal Iron
 

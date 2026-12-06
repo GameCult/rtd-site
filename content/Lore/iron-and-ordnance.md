@@ -29,19 +29,19 @@ Contenders can climb out of any battered frame and mount an intact hull mid-matc
 
 ## Salvage Iron and Looted Gilt
 
-Standard human salvage keeps the valley floor loud and smoky: 7.62 mm machine guns, twin 20 mm autocannons, flak scatterguns, wide-arc flak point-defense, 105 mm recoilless rifles, salvaged diesels, supercharged V8s, copper fin radiators, and welded scrap plate. It runs cheap, heats predictably, and bolts onto anything with space to spare.
+Standard human salvage keeps the valley floor loud and smoky: light machine guns, twin 20 mm autocannons, scrap flak, 105 mm recoilless rifles, salvaged diesels, supercharged V8s, copper fin radiators, and welded scrap plate. It runs cheap, heats predictably, and bolts onto anything with space to spare.
 
-When a Patron drop pod cracks open or a gilded Tourist hits the dirt, higher-grade Imperial hardware enters the brawl: gilded thermal lances, touring plasma repeaters, Aegis point-defense arrays, overclocked noble cores, gold-leaf phase radiators, and gilded ceramic plate. Imperial cores and radiators push far higher output and heat rejection than human copper and diesel, letting a cobbled-together hull run hotter beams without stalling—assuming its pilot can keep the mounts armored long enough to use them.
+When a Patron drop pod cracks open or a Tourist walker hits the dirt, aristocratic Imperial hardware enters the brawl: thermal lances, touring plasma repeaters, high-output noble power cores built for wealthy sightseer frames, gold-leaf phase radiators, and ceramic armor plate. Those cores and phase radiators push far higher output and heat rejection than human copper and diesel, letting a cobbled-together hull fire hotter beams without stalling—assuming its pilot can keep the mounts armored long enough to use them.
 
 ## The Five Weapon Makers
 
-Specialized arena ordnance arrives stamped with a three-letter foundry code and graded from `Mk-I` through `Apex`. Four off-world Imperial makers share the drop tables with one human yard:
+Specialized arena ordnance arrives stamped with a three-letter foundry code and graded from `Mk-I` through `Apex`. Four off-world Imperial foundries supply the arena's orbital crates alongside one human yard:
 
-- **Scrap-Frontier Armament (`SCR`)** supplies the human side in signal amber—rotary autocannons, flak scatter-rigs, sabot slug-cannons, and unguided rocket salvo pods built to survive mud, bad fuel, and rough welds.
-- **Korrathi Ironworks (`KOR`)** stamps heavy Imperial demolition hardware in hazard yellow: sabot-rocket sleds, MIRV mine-blankets, cluster siege mortars, and gyrojet bunker-busters built to turn Sion's stone blocks into craters.
-- **Auralian Optics (`AUR`)** brings cyan-and-gold beam craft: loitering prism-drones that orbit overhead before diving on a target, refracting prism-lances, pulsed beam sweepers, and thermal overload orbs.
-- **Vex-Nine Collective (`VEX`)** fields autonomous swarm engineering marked in violet and lime—homing swarm pods, proximity swarm carriers, friend-or-foe spider-mine traps, and Aegis point-defense webs.
-- **Thalassan Forge (`THL`)** builds high-energy electromagnetic ordnance in electric blue: gauss rail-drivers, plasma pool mortars, arc discharge lances, and rail-plasma beams that punish anyone caught off cover.
+- **Scrap-Frontier Armament (`SCR`)** paints human frontier iron in signal amber. Rotary autocannons, flak scatter-rigs, sabot slug-cannons, and unguided rocket pods show up here—heavy, forgiving weapons meant to survive mud, bad fuel, and rough field welds.
+- **Korrathi Ironworks (`KOR`)** marks heavy Imperial demolition rigs in hazard yellow. Their sabot-rocket sleds, cluster siege mortars, MIRV mine-blankets, and gyrojet bunker-busters are what turn Sion's stone blocks into craters.
+- **Auralian Optics (`AUR`)** works in cyan and gold, favoring precision beam craft: refracting prism-lances, pulsed beam sweepers, thermal overload orbs, and loitering prism-drones that orbit overhead before diving onto a target.
+- **Vex-Nine Collective (`VEX`)** brings autonomous swarm engineering stamped in violet and lime. Their homing swarm pods, friend-or-foe spider-mine traps, and Aegis point-defense webs turn open ground into a running ambush.
+- **Thalassan Forge (`THL`)** supplies electric-blue electromagnetic ordnance—gauss rail-drivers, arc discharge lances, plasma pool mortars, and rail-plasma beams that punish any rig caught out of cover.
 
 ---
 
