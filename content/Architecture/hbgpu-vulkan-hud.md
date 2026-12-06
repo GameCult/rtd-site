@@ -65,6 +65,21 @@ where $p = (1 / \|\nabla v_{\text{em}}.x\|,\ 1 / \|\nabla v_{\text{em}}.y\|)$ is
 
 In the lower-left schematic panel, `InventoryGridControl` pairs a stateless interior cell shader (`inventory_grid.gdshader`) with `HbGpuCanvas` vector overlays. The interior shader samples a nearest-filtered `3W × H` metadata texture (encoding armor/module tints, an 8-bit neighbor mismatch mask for corner folding, cell flags, and hit flashes) together with a bilinear `W × H` thermal texture mapping `[20°C..200°C]` to continuous heat glow and `45°` fracture hatching across stripped cells. `HbGpuCanvas` then draws hardpoint L-brackets, hull outlines, stripped X-marks, compatibility highlights, and Krypton cell tags (`W` for Weapon, `E` for Engine, `R` for Radiator) into the parent HUD draw call.
 
+## Target Paperdoll, Ballistic Lead Pips & Weapon Groups
+
+`HbGpuCanvas` renders the combat HUD layout—target lock boxes, the top-center enemy armor paperdoll, ballistic lead pips, and the `1..6` weapon group matrix—inside the same single `DrawListDraw` call at `0 B/frame` steady-state HUD GC.
+
+![Top-center enemy armor paperdoll, ballistic lead pip, and G1-G6 weapon group matrix rendered inside the single-draw-call Vulkan HUD](../media/target-paperdoll-weapons.webp)
+
+- **Visibility-filtered target lock and paperdoll:** Target acquisition and cycling only track contenders inside the active visibility set (PVS) and line of sight. Holding the aiming cone builds lock percentage (`LOCK %`), displays range, speed, core health, and thermal level alongside the target's live 2D cell armor grid (`green` intact, `orange` damaged, `dark red` stripped), and projects circular ballistic lead pips per active weapon muzzle velocity.
+- **Weapon groups `1..6` and chain-fire matrix:** Mounted weapons bind independently across six selectable groups (`LMB` = `G1`, `RMB` = `G2`, `MMB` = `G3`, `Mouse4/5/6` = `G4..G6`, `G` = Alpha strike) with per-group chain-fire toggles (`HDR:CHAIN`). Picking up salvaged weapons mid-match auto-assigns them to open weapon groups while preserving existing player bindings.
+
+## Visual ANSI-104 & Mouse Controls Menu
+
+![Visual ANSI-104 keyboard and 5-button mouse Controls menu in Settings showing 28 bound actions](../media/controls-ansi104.webp)
+
+`SettingsOverlay` adds a dedicated `Controls` tab alongside `Graphics`, mapping all `28` movement, weapon-group, targeting, and system actions onto an interactive ANSI-104 keyboard and 5-button mouse schematic with category filters (`ALL`, `MOVE`, `WEAPONS`, `TARGET`, `SYSTEM`), action/key search, click-to-rebind or drag-and-drop badge assignment, right-click secondary bindings, and immediate live apply with zero restart.
+
 ## Planned Migration Off Godot Modal Controls
 
 Pre-match menu screens (`MainMenu`, `LobbyScreen`, `ServerBrowser`, `SettingsOverlay`—detailed under [lighting and live graphics controls](sdfgi-lighting-and-volumetrics.md#blast-advection-rtd_flow_field--live-graphics-settings)—and the `[F9]` network debug panel) rely on Godot `Control` nodes styled through `ImperialChrome` and `panel_chrome.gdshader`. Upcoming UI work migrates those modal panels and text inputs into `Thing 2`, GameCult's in-house layout library, rendering them through `HbGpuCanvas` onto one unified pipeline.

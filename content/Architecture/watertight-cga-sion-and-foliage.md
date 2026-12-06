@@ -1,15 +1,15 @@
 ---
 title: Watertight CGA Destructible Sion City & Swisstopo Foliage
-description: 2,319 watertight RCGA v1 destructible Sion buildings (25,567 zones, 12.31 MiB) with in-place index patching and 6,500 swisstopo LiDAR Sion trees driven by rtd_flow_field blast wind.
+description: 3,168 watertight RCGA v1 destructible Sion buildings (29,011 structural zones), landmarks, Pont de Chandoline, Clavau walls, 12,362 civic props, Valais wall stratigraphy, 4-sided procedural windows, and 6,500 swisstopo LiDAR trees.
 ---
 
-Sion packs `2,319` destructible multi-zone buildings (`25,567` structural zones and `5,780` roofed cadastral solids in `12.31 MiB`, down from `27.03 MiB` of old static city meshes and triangle collision chunks) alongside `6,500` swisstopo-mapped trees on the shared `16 × 16` (`192 m`) arena lattice. Blast damage breaches wall bays, cascades unsupported upper floors, persists across matches, and holds **`61.1 FPS`** steady-state combat at `1080p` on a GTX 1070.
+Sion packs `3,168` destructible multi-zone buildings (`29,011` structural zones) alongside `12,362` civic props and `6,500` swisstopo-mapped trees on the shared `16 × 16` (`192 m`) arena lattice. Blast damage peels exterior masonry layers, breaches wall bays, cascades unsupported upper floors, persists across matches, and holds **`61.1 FPS`** steady-state combat at `1080p` on a GTX 1070.
 
-![Breached multi-zone Sion building with collapsed upper wall bays exposing interior floor slabs and columns](../media/sion-city-breach.webp)
+![Breached Sion Old Town building showing stripped crépi plaster revealing moellons cobbles, cracked window panes, and exposed 3D floor slabs and columns](../media/sion-valais-stratigraphy.webp)
 
-## Watertight `RCGA v1` Destructible Sion Buildings
+## Watertight `RCGA v1` Destructible Sion Buildings & Landmarks
 
-Raw `swissBUILDINGS3D 3.0` data ships in cadastral geometry tiers—`LOD1` block extrusions and `LOD2` roofed architectural solids—whose raw exports contain open bottom faces, intersecting gable caps, and coplanar party walls that fail closed-volume fracture and produce thin collision slivers. Offline baker `cga_builder.py` applies a Computer Generated Architecture (CGA) shape grammar to extrude and partition every footprint into closed 2-manifold zone solids (`RCGA v1`), packing all `2,319` buildings and `5,780` `LOD2` solids into `12.31 MiB` aligned to the `192 m` terrain and physics lattice:
+Raw `swissBUILDINGS3D 3.0` data ships in cadastral geometry tiers—`LOD1` block extrusions and `LOD2` roofed architectural solids—whose raw exports contain open bottom faces, intersecting gable caps, and coplanar party walls that fail closed-volume fracture and produce thin collision slivers. Offline baker `cga_builder.py` applies a Computer Generated Architecture (CGA) shape grammar to extrude and partition every footprint into closed 2-manifold zone solids (`RCGA v1`), packing all `3,168` buildings (`29,011` structural zones) aligned to the `192 m` terrain and physics lattice:
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,13 @@ flowchart LR
   DEST --> PHYS["Box3DPhysicsTileSync (Building Tiles 11_000+)"]
 ```
 
-Each building subdivides into at most `64` structural zones—ground wall bays, upper floor bays, interior slabs, columns, and roof sections—tracked via `uint64` `CollapsedMask` and `DamagedMask` bitfields (`25,567` zones city-wide). Every zone $z$ stores a static 64-bit `SupportMask[z]` naming the load-bearing zones beneath it. When shell or rocket fire breaks a wall bay, `SionCityDestructionState` collapses any dependent zone satisfying $(\text{SupportMask}[z]\ \&\ \sim\text{CollapsedMask}) = 0$, cascading unsupported upper bays and roofs while leaving intact interior slabs and columns standing.
+Each building subdivides into at most `64` structural zones—ground wall bays, upper floor bays, interior slabs, columns, and roof sections—tracked via `uint64` `CollapsedMask` and `DamagedMask` bitfields (`29,011` zones city-wide). Every zone $z$ stores a static 64-bit `SupportMask[z]` naming the load-bearing zones beneath it. When shell or rocket fire breaks a wall bay, `SionCityDestructionState` collapses any dependent zone satisfying $(\text{SupportMask}[z]\ \&\ \sim\text{CollapsedMask}) = 0$, cascading unsupported upper bays and roofs while leaving intact interior slabs and columns standing.
+
+- **Sion landmarks, bridges, and Clavau walls:** Dedicated architectural zones cover Tourbillon, Valère, Cathédrale, Stade de Tourbillon, Gare SBB, the walkable and destructible `Pont de Chandoline` with open underpasses, and terraced Clavau dry-stone vineyard walls.
+- **Valais wall stratigraphy and 4-sided procedural windows:** Continuous damage blends peel exterior Swiss *crépi* plaster down to *moellons* cobbles, *Backstein* red clay brick, concrete with exposed rebar, and Valais gneiss in front of real 3D interior floor slabs and structural columns. Procedural 4-sided window bays share intact and fractured shader states across every wall tier.
+- **Civic props (`12,362`):** Street-level detail packs `12,362` props across the valley, including PostAuto shelters, vineyard vine trellises, and 13-star Valais flags animated by `rtd_flow_field`.
+
+![Breached multi-zone Sion building with collapsed upper wall bays exposing interior floor slabs and columns](../media/sion-city-breach.webp)
 
 Each collapse emits `BuildingFractureEvent` to peers within the `576 m` network relevance radius, spawns `DebrisSystem` masonry, updates `Box3DPhysicsTileSync` (`stableId 11_000+`), and stamps `TerrainBrushKind.Rubble` onto `TerrainField`. Destruction scars persist between matches inside `CultCache` (GameCult's persistent MessagePack cache) via `ArenaScarLedger` (the shared match-to-match scar log) and clear cleanly when buildings reset or repair.
 

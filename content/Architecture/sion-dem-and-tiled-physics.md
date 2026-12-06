@@ -1,6 +1,6 @@
 ---
 title: 0.5 m swisstopo DEM, Unified Compute Terrain & Tiled Box3D Physics
-description: Streaming a 6145x6145 Swiss Alpine elevation grid across shared 192 m tiles for compute height baking, lazy Box3D physics, and persistent match-to-match scars.
+description: Streaming a 6145x6145 Swiss Alpine elevation grid across shared 192 m tiles for compute height baking, 116.8 km of curbed Swiss streets, 3,992 hillside tracks, lazy Box3D physics, and persistent match-to-match scars.
 ---
 
 The initial Sion prototype sampled `swissALTI3D` (swisstopo's Swiss elevation dataset) at `3 m` (`1025 × 1025`) and rebuilt the terrain heightfield monolithically inside `Ymir.Box3D`, GameCult's custom native rigid-body physics library. Three-meter spacing blurred road embankments, terraced vineyard walls, and canal banks, while stepping up to `0.5 m` (`6145 × 6145` samples) meant a full-map float heightfield consumed `~144 MiB` per copy (`~288 MiB` across rebuild buffers). Rebuilding that whole mesh whenever an artillery shell dug a crater stalled the `60 Hz` physics loop.
@@ -41,3 +41,11 @@ In `RustToDust.Ymir`, `Box3DPhysicsTileSync` maps each `192 m` lattice cell to a
 - **Demand paging:** Server `ArenaSession` mounts a `3 × 3` tile neighborhood (`halfTileRadius: 1`) around active contenders, single tiles (`0`) around stationary actors and descending orbital pods, and DDA-traversed tiles along weapon rays via `EnsureTilesAlongRay` before `CastRayClosest`.
 - **Throttled crater rebuilds:** Dirty heightfields queue into `FlushDirtyHeightfields(maxTilesPerTick: 4)` so simultaneous barrage impacts rebuild at most four `192 m` patches per `60 Hz` step.
 - **Match-to-match scar persistence:** `ArenaScarLedger` records up to `4,096` terrain scars (`0.75 m` spatial coalescing for overlapping craters and scorches) into `CultCache`, GameCult's persistent MessagePack cache, keyed by `AssetFingerprint` so cached scars invalidate automatically when map or terrain builds change. On multiplayer join or match reset, `ServerMatchHost` transmits the full ledger compressed with ZLib inside `InitialMatchStateDto.PersistentScars`, then streams live `TerrainStampEvent` updates whenever a peer moves within a `576 m` circular radius around a stamp.
+
+## Curbed Swiss Streets (`RSTR`), Dirt Tracks (`RDTK`) & Matte Craters
+
+Two packed road layers drape directly onto the `0.5 m` Sion elevation grid and shared `192 m` tile lattice:
+
+- **Curbed urban streets (`RSTR`, `116.8 km`):** Paved Swiss urban roadways and intersections bake with raised curb profiles and gutter shoulders aligned to Sion's cadastral blocks. When artillery shells crater a roadway, the underlying terrain deformation propagates into both street rendering and `Box3DPhysicsTileSync` collision so vehicles feel physical crater lips along paved avenues.
+- **Hillside dirt tracks (`RDTK`, `3,992` segments):** Unpaved vineyard and alpine service tracks sample the `0.5 m` DEM continuously along their centerlines, hugging retaining terraces and steep valley slopes without floating edges.
+- **Matte blast craters:** `terrain_tile_bake.glsl` and `terrain_surface.gdshader` raise roughness and drop specular sheen across crater bowls and scorch rims so blasted asphalt and alpine earth scatter sunlight diffusely.

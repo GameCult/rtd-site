@@ -1,6 +1,6 @@
 ---
 title: Zero-Ambient SDFGI Lighting & Gradient-Offset Volumetric Plumes
-description: Removing flat black-floor lifters in favor of zero-ambient 3-cascade SDFGI + AgX, plus a 4-pass PostSky compute pipeline for gradient-offset volumetric plumes and 3D blast flow.
+description: Zero-ambient 3-cascade SDFGI + AgX, PostSky compute volumetric plumes with Mixwell analytical vortex brushes, Gabor cone-width octave LOD, Smolder 4-moment MBOIT smoke shadows (0.016 ms), and Alps horizon clouds.
 ---
 
 Early outdoor captures looked flat under harsh alpine sun because three separate lighting compensators were lifting shadow floors simultaneously: non-zero `AmbientLightEnergy`, shadowless fill lights, and self-emitting fog and smoke floors. While those offsets kept dark steel readable, they washed out sunlit walls and turned dense smoke cores milky gray.
@@ -46,3 +46,16 @@ Because $d_{\text{norm}}$ increases monotonically outward, displacing $d_{\text{
 ![Settings -> Graphics modal overlay with live-applied VFX resolution, sample count, and SDFGI controls](../media/settings-graphics.webp)
 
 `GraphicsSettings` (`user://graphics_settings.json`) and `SettingsOverlay` expose live rendering controls through the `272 B` `VolumetricFrame` uniform buffer and `WorldEnvironment`. Switching `VFX / Fog Resolution` (`Half 0.5x`, `High 0.75x`, `Full 1.0x`) reallocates the march target and bypasses the `2 × 2` upsample at native `1.0x`, `Volumetric Sample Count` (`Low 8`, `Medium 10`, `High 16`, `Ultra 24`) scales raymarch step density in place without shader recompilation, and `SDFGI Quality` (`Off`, `Balanced`, `High`) reconfigures GI cascades immediately.
+
+## Mixwell Vortex Brushes, Gabor LOD & Smolder MBOIT Shadows
+
+![Volumetric smoke burst and jet plume showing Mixwell analytical vortex curl and Gabor cone-width octave detail](../media/volumetric-mixwell-smoke.webp)
+
+Two volumetric upgrades ship alongside the `PostSky` raymarcher:
+
+- **Mixwell analytical vortex brushes and Gabor cone-width octave LOD:** Plume emitters evaluate divergence-free Mixwell analytical vortex brushes to curl rising smoke columns and jet shear layers, while Gabor noise octaves attenuate smoothly with ray cone width (`coneWidth` LOD) so distant plumes stay free of high-frequency shimmer.
+- **Smolder 4-moment MBOIT volumetric smoke shadows (`0.016 ms`):** A lightweight Smolder pass accumulates four transmittance moments (Moment-Based Order-Independent Transmittance) along the sun vector in `0.016 ms`, casting soft self-shadows across billowing plumes and onto terrain and chassis underneath.
+
+## Alps Horizon & Sky Clouds
+
+Beyond the `3,072 m × 3,072 m` playable Sion valley tile grid, a distant Alpine horizon ring and layered sky cloud deck frame the Rhône valley skyline without altering the zero-ambient `AtmosphereSystem` lighting balance.

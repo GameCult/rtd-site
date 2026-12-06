@@ -1,6 +1,6 @@
 ---
 title: Thermal Grid Chassis, Ballistics & Netcode (CultNet + Ymir)
-description: Conductive 2D chassis thermal grids, cell-level armor stripping, multi-stage ordnance graphs, 60 Hz Ymir.Box3D physics, <= 1152 B UDP snapshots, and 3x3 client prediction.
+description: Conductive 2D chassis thermal grids, cell-level armor stripping, multi-stage ordnance graphs, LOS homing missiles, Kill-Shot Cam, fog-of-war IBotBrain AI, 16-thread ArenaBench, 60 Hz Ymir.Box3D physics, and CultNet ProtocolVersion 2.
 ---
 
 Hitpoint pools treat a vehicle as one number until it explodes. *Rust to Dust* simulates every hull as a conductive 2D grid of armor cells and hardpoint rectangles, ties weapon fire and impacts directly to local cell temperature, and replicates combat state and terrain deformation across `CultNet`—GameCult's UDP networking stack—under a `1,152 B` unreliable datagram cap.
@@ -51,3 +51,10 @@ flowchart LR
 - **`"latest"` (unreliable, latest-state-wins UDP):** Strictly capped at **`1,152 B`** on the wire (`42 B` `CultNetRudp` packet header plus `52 B` `CultMesh` frame header leaves **`1,058 B`** maximum payload per datagram). `EncodeCorePvs` packs quantized poses, velocities, health, heat, and visibility-filtered contender, walker, and spectator states inside that ceiling even at worst-case 12-contender density.
 - **`"schema"` (reliable ordered UDP):** Delivers `InitialMatchStateDto` (including ZLib-compressed `PersistentScars` from `ArenaScarLedger`), reliable loadout, drop, and broadcast `SimEvent`s, and `TerrainStampEvent`s streamed as peers enter a **`576 m` circular radius** around each terrain scar.
 - **`3 × 3` client prediction window:** `RemoteArenaSession` runs a `256`-body local `Ymir.Box3D` prediction world replaying buffered `36 B` `ClientInputPacket`s on rollback, while `Box3DPhysicsTileSync.SyncWindow` slides a `3 × 3` grid (`halfTileRadius: 1`, spanning `576 m × 576 m` around the player) of `0.5 m` heightfield tiles so predicted movement stays deterministic without holding the entire `3,072 m` valley in prediction memory.
+- **`ProtocolVersion 2` (`ClientVersion "rtd-6a"`):** Weapon-group bindings, target lock telemetry, and Kill-Shot Cam events increment the `CultNet` wire protocol to `ProtocolVersion 2` (`ClientVersion "rtd-6a"`). The live `"Yggdrasil Sion Lobby"` (`159.195.114.249:3076`) requires `ProtocolVersion 2` clients.
+
+## LOS Homing Missiles, Kill-Shot Cam & `ArenaBench` AI
+
+- **Line-of-sight homing missiles:** Homing stages inside `OrdnanceGraph` steer only toward targets inside the shooter's active PVS and unbroken line of sight, dropping lock guidance when terrain or intact Sion masonry breaks sightlines.
+- **Danger-gated Kill-Shot Cam:** Finishing blows trigger a framing Kill-Shot Cam gated by nearby threat checks, dropping simulation time scale to `0.18×` slow-motion during Solo matches while holding `1.0×` real-time pacing in Multiplayer matches.
+- **Fog-of-war `IBotBrain` and 16-thread `ArenaBench`:** AI contenders consume visibility-filtered observations through the `IBotBrain` interface, matching the information rules applied to human players. Offline balance and regression runs execute inside `ArenaBench` across `16` deterministic simulation threads, scoring chassis and bot policies with OpenSkill (`Weng-Lin`) ratings (`278/278` Release xUnit tests passing).
