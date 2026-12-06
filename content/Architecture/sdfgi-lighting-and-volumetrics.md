@@ -5,7 +5,7 @@ description: Removing flat black-floor lifters in favor of zero-ambient 3-cascad
 
 Early outdoor captures looked flat under harsh alpine sun because three separate lighting compensators were lifting shadow floors simultaneously: non-zero `AmbientLightEnergy`, shadowless fill lights, and self-emitting fog and smoke floors. While those offsets kept dark steel readable, they washed out sunlit walls and turned dense smoke cores milky gray.
 
-Removing all ambient lifters and tuning Godot 4.7 Forward+ SDFGI, AgX tonemapping, and a four-pass `PostSky` compute volumetric pipeline brought frame time on a GTX 1070 at `1080p` to **`62 FPS` (`p95 = 13.28 ms`)** while restoring deep charcoal smoke contours and hard valley shadow contrast.
+Removing all ambient lifters and tuning Godot 4.7 Forward+ SDFGI, AgX tonemapping, and a four-pass `PostSky` (Godot's post-sky compositor stage) compute volumetric pipeline brought frame time on a GTX 1070 at `1080p` to **`62 FPS` (`p95 = 13.28 ms`)** while restoring deep charcoal smoke contours and hard valley shadow contrast.
 
 ![Zero-ambient indirect lighting across Sion with AgX tonemapping and post-tonemap contrast grading](../media/lighting-sdfgi-sion.webp)
 
@@ -17,7 +17,7 @@ Removing all ambient lifters and tuning Godot 4.7 Forward+ SDFGI, AgX tonemappin
 
 Atmospheric haze avoids shadow-floor lifting as well: near froxel volumetric fog (`0..460 m` on Sion, `0..380 m` on Desert) runs with `VolumetricFogAmbientInject = 0.0` and `VolumetricFogEmissionEnergy = 0.0`, while far depth-based aerial perspective (`FogSkyAffect = 0.0`) leaves the analytical sky lookup tables untouched.
 
-`TonemapMode = Agx` (`TonemapAgxWhite = 6.0`, `TonemapAgxContrast = 1.50`, `TonemapExposure = 0.84`) rolls off bright muzzle flashes and blackbody fireballs without hue-shifting amber plumes to yellow. Immediately afterward—at `CanvasLayer 5`, strictly after AgX and normalized additive HDR bloom (`GlowHdrThreshold = 1.0`) and before the `Layer 10` HUD—`film_grain.gdshader` applies `pow(src.rgb, vec3(1.32))` (`post_gamma = 1.32`) plus midtone-weighted interleaved gradient noise to deepen compressed shadow rolloff without touching HUD crispness.
+`TonemapMode = Agx` (`TonemapAgxWhite = 6.0`, `TonemapAgxContrast = 1.50`, `TonemapExposure = 0.84`) rolls off bright muzzle flashes and blackbody fireballs without hue-shifting amber plumes to yellow. Immediately afterward—strictly after AgX and normalized additive HDR bloom (`GlowHdrThreshold = 1.0`), before the HUD—`film_grain.gdshader` applies `pow(src.rgb, vec3(1.32))` plus midtone-weighted interleaved gradient noise to deepen compressed shadow rolloff without touching HUD crispness.
 
 ## Gradient-Offset Volumetric Plumes (`PostSky`)
 
@@ -31,7 +31,7 @@ flowchart LR
 
 Pass 1 (`volumetric_tile_cull.glsl`) subdivides the march target into `16 × 16` tiles, tests up to `128` active emitter capsules against each tile's frustum and maximum linearized depth, and runs an adaptive shared-memory Bitonic sort over packed `(entryDistance, emitterIndex)` keys so only the `24` closest emitters reach the raymarcher sorted front-to-back. Pass 2 (`volumetric_raymarch.glsl`) intersects each pixel against its tile's `<= 24` capsules, sorts hit intervals by entry distance `t0`, and advances a monotonic sweep-line cursor—admitting and retiring capsules across each step interval and leaping straight to the next `t0` whenever no emitter is active.
 
-Multiplying a radial plume density by 3D noise breaks silhouette continuity and creates floating disconnected blobs. Instead, `volumetric_raymarch.glsl` applies a gradient-offset SDF law where two octaves of `triNoise3d` ($n_1, n_2$) only displace the normalized radial coordinate $d_{\text{norm}}$:
+Multiplying a radial plume density by 3D noise breaks silhouette continuity and creates floating disconnected blobs. Instead, `volumetric_raymarch.glsl` applies a gradient-offset SDF law where two octaves of `triNoise3d` ($n_1, n_2$) only displace $d_{\text{norm}}$, the radial distance from the plume centerline divided by emitter radius:
 
 $$d_{\text{warped}} = \text{clamp}\!\left(d_{\text{norm}} - \left((n_1 - 0.45 n_2 - 0.11)\cdot 0.88\cdot(0.35 + 0.65\min(d_{\text{norm}}, 1))\right),\ 0,\ 1.2\right)$$
 

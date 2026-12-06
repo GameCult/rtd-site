@@ -16,6 +16,7 @@ description: Salvage-grid vehicular and mech combat in a 3 km Swiss Alpine valle
       <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261206-1e86aaf">RELEASE NOTES // 1E86AAF</a>
       <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261206-1e86aaf/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
+    <p style="margin-top: 0.9rem;">Extract the Win64 archive, run <code>RustToDust.exe</code>, and join <code>rtd.gamecult.org:3076</code> or launch a solo match against bots offline.</p>
   </div>
 </section>
 
@@ -52,7 +53,7 @@ description: Salvage-grid vehicular and mech combat in a 3 km Swiss Alpine valle
 
 ## What the Game Is
 
-*Rust to Dust* drops 12 contenders—solo or in squads—into a live arena ring. The last contender or squad left standing after final-ring orbital redeployments close wins the match. On the ground, you pilot one of 15 chassis spanning wheeled buggies, tracked tanks, VTOL craft, four-legged walkers, and tall bipedal mechs. Around the perimeter orbit three tiers of Imperial spectators—heavy gilded Tourist walkers, agile Patron hunters, and stealthy Exemplar escorts—who stay neutral until provoked. Opening fire near them triggers a lethal hunt under live Imperial Broadcast commentary, while bringing one down drops high-tier Imperial weapons and multi-stage ordnance onto the field.
+*Rust to Dust* drops 12 contenders—solo or in squads—into a shrinking arena ring. Knocked-out pilots can drop back in via mid-match orbital redeployments until the final ring closes; the last contender or squad left standing wins the match. On the ground, you pilot one of 15 chassis spanning wheeled buggies, tracked tanks, VTOL craft, four-legged walkers, and tall bipedal mechs. Around the perimeter orbit three tiers of Imperial spectators—heavy gilded Tourist walkers, agile Patron hunters, and stealthy Exemplar escorts—who stay neutral until provoked. Opening fire near them triggers a lethal hunt under live Imperial Broadcast commentary, while bringing one down drops high-tier Imperial weapons and multi-stage ordnance onto the field.
 
 Every vehicle and mech is simulated as a physical 2D thermal grid:
 
@@ -60,7 +61,7 @@ Every vehicle and mech is simulated as a physical 2D thermal grid:
 - **Localized armor and module stripping:** Incoming shots hit specific grid cells mapped from the impact point on the hull. Once a cell's armor strips to zero, overflow damage hits the core hull and any hardpoint whose supporting cells are all destroyed goes offline; on bipedal and quadruped walkers, leg armor loss slows movement and turning.
 - **Field salvage and multi-stage weapons:** Destroyed hulls and orbital supply drops scatter 9 human salvage modules, 6 Imperial Tourist parts, and procedurally rolled multi-stage weapons—from airburst flak and prism lances to MIRV sub-munition carriers and loitering laser drones. Pull alongside a crate or wreck to bolt salvaged gear straight into an open hardpoint or swap into an intact chassis mid-match.
 
-That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley centered on Sion alongside a `1,536 m × 1,536 m` desert testbed. Artillery craters, blast scorches, and tire tracks stamp straight into the shared `192 m` terrain grid, altering physics collision and surviving from match to match in a persistent scar cache. Across Sion, `2,319` multi-zone watertight buildings fracture under heavy fire and collapse when load-bearing walls fail, while `6,500` swisstopo-mapped trees bend in blast wind, char under shell fire, or snap beneath heavy walkers.
+That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley built from swisstopo (Switzerland's national topographic survey) elevation data centered on Sion alongside a `1,536 m × 1,536 m` desert testbed. Artillery craters, blast scorches, and tire tracks deform the ground, alter vehicle and projectile collision, and carry over across rounds until a server reset. Across Sion, `2,319` buildings fracture section by section under heavy fire and collapse when load-bearing walls fail, while `6,500` mapped trees bend in blast wind, char under shell fire, or snap beneath heavy walkers.
 
 </section>
 
@@ -74,7 +75,7 @@ That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley centered o
   <a class="rtd-index-card" href="/Architecture/">
     <span class="rtd-index-kicker">01 // ARCHITECTURE</span>
     <span class="rtd-index-title">Subsystem Teardowns</span>
-    <span class="rtd-index-desc">Six shipped engineering teardowns: single-draw-call Vulkan HUD, 0.5 m swisstopo terrain and tiled physics, lighting and volumetric plumes, thermal-grid netcode, upright mech walkers, and destructible Sion buildings with swisstopo foliage.</span>
+    <span class="rtd-index-desc">Six shipped engineering teardowns: single-draw-call Vulkan HUD, 0.5 m swisstopo terrain and tiled physics, lighting and volumetric plumes, thermal-grid netcode, upright mech walkers, and destructible Sion buildings with mapped valley foliage.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
   <a class="rtd-index-card" href="/Lore/">

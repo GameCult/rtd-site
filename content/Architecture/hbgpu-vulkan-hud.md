@@ -13,7 +13,7 @@ To remove widget-tree overhead from the combat frame, `RustToDust.HbGpu` and `Hb
 
 The C17 shim under `native/rtd_hbgpu/` links HarfBuzz 15.2.0 (`harfbuzz` and `harfbuzz-gpu`) statically and exports eight C functions covering version reporting, embedded shader retrieval, variable-font lifecycle, UTF-16 text shaping, glyph curve encoding, and 2D vector path encoding. `CMakeLists.txt` disables ICU, FreeType, Cairo, Glib, font subsetting, rasterization, and CPU vector backends, compiling with whole-program optimization (`/O2 /GL /Gy` and `/OPT:REF /OPT:ICF /LTCG`).
 
-The resulting Win64 `rtd_hbgpu.dll` weighs **`1.37 MiB`** and imports only `KERNEL32.dll`. It loads unmodified `Monaspace Krypton v1.400` (`Krypton.ttf`, `1,363,340` bytes at `2000` units per em) in compliance with SIL Open Font License 1.1 redistribution terms, caching font instances in `HbGpuFontCache` by `(FontId, weight, width, slant)`.
+The resulting Win64 `rtd_hbgpu.dll` weighs **`1.37 MiB`** and imports only `KERNEL32.dll`. It loads unmodified `Monaspace Krypton` (`2000` units per em), caching font instances in `HbGpuFontCache` by `(FontId, weight, width, slant)`.
 
 ## Atlas Partitioning & Upload Flow
 
@@ -31,7 +31,7 @@ flowchart LR
 
 `HbGpuAtlasAllocator` partitions a `1024 × 256` signed-integer texture (`HB_GPU_ATLAS_2D`, `R16G16B16A16Sint`, `262,144` texels or `2.0 MiB`) into two regions: texels `[0..229,376)` form a persistent cache for shaped glyphs and static icons that resets between frames once occupancy passes `75%`, while texels `[229,376..262,144)` act as a per-frame ring for transient geometry such as curved heat arcs.
 
-On the CPU side, `Hud` maintains pre-allocated character scratch buffers, pre-wrapped broadcast chyron line caches, and fixed staging arrays (`4096` `HbGpuQuadInstance` records at `80` bytes each). Both `HbGpuNativeTests` and the headless `Smoke` suite assert `0 B` of managed heap allocations across steady-state `Hud.Sync` loops. On the render thread, `HbGpuVulkanBackend` pushes newly encoded atlas spans in place via `RenderingDevice.TextureUpdate`, uploads the active slice of the quad storage buffer, and issues one `DrawListDraw` call generating six procedural vertices per quad instance into a premultiplied `R8G8B8A8Unorm` `Texture2Drd`.
+On the CPU side, `Hud` maintains pre-allocated character scratch buffers, pre-wrapped broadcast chyron line caches, and fixed staging arrays (`4096` `HbGpuQuadInstance` records at `80` bytes each), so steady-state `Hud.Sync` loops allocate `0 B` on the managed heap. On the render thread, `HbGpuVulkanBackend` pushes newly encoded atlas spans in place via `RenderingDevice.TextureUpdate`, uploads the active slice of the quad storage buffer, and issues one `DrawListDraw` call generating six procedural vertices per quad instance into a premultiplied `R8G8B8A8Unorm` `Texture2Drd`.
 
 ## Analytic `FlagSolidRect` Fast Path vs Slug Bezier Bands
 
@@ -67,4 +67,4 @@ In the lower-left schematic panel, `InventoryGridControl` pairs a stateless inte
 
 ## Planned Migration Off Godot Modal Controls
 
-Pre-match menu screens (`MainMenu`, `LobbyScreen`, `ServerBrowser`, `SettingsOverlay`, and the `[F9]` network debug panel) rely on Godot `Control` nodes styled through `ImperialChrome` and `panel_chrome.gdshader`, with `Menu → Settings → Graphics` driving live `0.5x`/`0.75x`/`1.0x` VFX scaling, step-scaled raymarch quality, SDFGI presets, and display mode. Upcoming UI work migrates those modal panels and text inputs across the `thing_ffi` boundary into GameCult's `Thing 2` layout engine onto `HbGpuCanvas`, unifying the entire front end onto one renderer.
+Pre-match menu screens (`MainMenu`, `LobbyScreen`, `ServerBrowser`, `SettingsOverlay`—detailed under [lighting and live graphics controls](sdfgi-lighting-and-volumetrics.md#blast-advection-rtd_flow_field--live-graphics-settings)—and the `[F9]` network debug panel) rely on Godot `Control` nodes styled through `ImperialChrome` and `panel_chrome.gdshader`. Upcoming UI work migrates those modal panels and text inputs into `Thing 2`, GameCult's in-house layout library, rendering them through `HbGpuCanvas` onto one unified pipeline.
