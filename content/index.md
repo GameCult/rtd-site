@@ -6,10 +6,15 @@ description: Salvage-grid vehicular and mech combat in a 3 km Swiss Alpine valle
 <section class="rtd-hero">
   <div class="rtd-hero-rail">
     <span>SION SECTOR // 46.2331N 7.3606E</span>
+    <span>BUILD // rtd-20261206-86b6ec0</span>
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
     <p>Salvage-grid vehicular and mech combat across a 3 km Swiss Alpine valley around Sion. Twelve contenders drop in by orbital pod inside a shrinking ring, fighting rival pilots and gilded Imperial spectators while bolting salvaged weapons onto live thermal chassis mid-match.</p>
+    <div class="rtd-hero-actions">
+      <a class="rtd-btn rtd-btn-primary" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261206-86b6ec0/RustToDust-win64-rtd-20261206-86b6ec0.zip">DOWNLOAD WIN64 &middot; 151 MB</a>
+      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261206-86b6ec0">RELEASE NOTES // 86B6EC0</a>
+    </div>
   </div>
 </section>
 
