@@ -1,6 +1,6 @@
 ---
 title: Rust to Dust
-description: Vehicular combat in a destructible Sion valley.
+description: Salvage-grid vehicular and mech combat in a 3 km Swiss Alpine valley, with engineering teardowns and live Sion lobby telemetry.
 ---
 
 <section class="rtd-hero">
@@ -9,7 +9,7 @@ description: Vehicular combat in a destructible Sion valley.
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
-    <p>Vehicular combat in a destructible Sion valley. Field dossiers and briefing incoming.</p>
+    <p>Salvage-grid vehicular and mech combat across a 3 km Swiss Alpine valley around Sion. Twelve contenders drop in by orbital pod inside a shrinking ring, fighting rival pilots and gilded Imperial spectators while bolting salvaged weapons onto live thermal chassis mid-match.</p>
   </div>
 </section>
 
@@ -40,13 +40,31 @@ description: Vehicular combat in a destructible Sion valley.
   </div>
 </div>
 
+![Jackal buggy engaging gilded Imperial walkers on the Sion valley floor under a single-draw-call Vulkan HUD](media/hud-hbgpu-sion.webp)
+
+## What the Game Is
+
+*Rust to Dust* drops 12 contenders—solo or in squads—into a live arena ring. The last contender or squad left standing after final-ring orbital redeployments close wins the match. On the ground, you pilot one of 15 chassis spanning wheeled buggies, tracked tanks, VTOL craft, four-legged walkers, and tall bipedal mechs. Around the perimeter orbit three tiers of Imperial spectators—heavy gilded Tourist walkers, agile Patron hunters, and stealthy Exemplar escorts—who stay neutral until provoked. Opening fire near them triggers a lethal hunt under live Imperial Broadcast commentary, while bringing one down drops high-tier Imperial weapons and multi-stage ordnance onto the field.
+
+Every vehicle and mech is simulated as a physical 2D thermal grid:
+
+- **Conductive heat and operating bands:** Firing weapons or pushing a supercharged engine heats the cells under that hardpoint; heat then spreads into neighboring cells and cools through exposed hull edges and active radiators. Each weapon, engine, and radiator peaks across a warm operating plateau: cold idle engines and heavy guns run slightly below peak output until combat warms them up, and sustained fire past the upper threshold drops efficiency to zero, stalling weapons or cutting thrust.
+- **Localized armor and module stripping:** Incoming shots hit specific grid cells mapped from the impact point on the hull. Once a cell's armor strips to zero, overflow damage hits the core hull and any hardpoint whose supporting cells are all destroyed goes offline; on bipedal and quadruped walkers, leg armor loss slows movement and turning.
+- **Field salvage and multi-stage weapons:** Destroyed hulls and orbital supply drops scatter 9 human salvage modules, 6 Imperial Tourist parts, and procedurally rolled multi-stage weapons—from airburst flak and prism lances to MIRV sub-munition carriers and loitering laser drones. Pull alongside a crate or wreck to bolt salvaged gear straight into an open hardpoint or swap into an intact chassis mid-match.
+
+That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley centered on Sion alongside a `1,536 m × 1,536 m` desert testbed. Artillery craters, blast scorches, and tire tracks stamp straight into the shared `192 m` terrain grid, altering physics collision and surviving from match to match in a persistent scar cache.
+
+![Sunlight and deep valley shadows across Sion Old Town and the Valère citadel during a skirmish](media/lighting-sdfgi-sion.webp)
+
+![Artillery smoke plumes drifting across the Sion arena behind a Jackal buggy and hostile walkers](media/plume-sion.webp)
+
 ## Sections
 
 <div class="rtd-index-grid">
   <a class="rtd-index-card" href="/Architecture/">
     <span class="rtd-index-kicker">01 // ARCHITECTURE</span>
     <span class="rtd-index-title">Subsystem Teardowns</span>
-    <span class="rtd-index-desc">Vulkan HUD, destructible Sion terrain, procedural city geometry, and vehicle kinematics.</span>
+    <span class="rtd-index-desc">Six engineering teardowns: single-draw-call Vulkan HUD, 0.5 m swisstopo terrain and tiled physics, lighting and volumetric plumes, thermal-grid netcode, upright mech walkers, and destructible Sion buildings.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
   <a class="rtd-index-card" href="/Lore/">
