@@ -67,18 +67,18 @@ In the lower-left schematic panel, `InventoryGridControl` pairs a stateless inte
 
 ## Target Paperdoll, Ballistic Lead Pips & Weapon Groups
 
-`HbGpuCanvas` renders the combat HUD layout—target lock boxes, the top-center enemy armor paperdoll, ballistic lead pips, and the `1..6` weapon group matrix—inside the same single `DrawListDraw` call at `0 B/frame` steady-state HUD GC.
+`HbGpuCanvas` renders the live combat HUD additions—target lock boxes, the top-center enemy armor paperdoll (`FlagSolidRect` quads), ballistic lead pips, and the right-rail `WEAPONS [G1-G6]` matrix—inside the same single `DrawListDraw` call at `0 B/frame` steady-state HUD GC.
 
 ![Top-center enemy armor paperdoll, ballistic lead pip, and G1-G6 weapon group matrix rendered inside the single-draw-call Vulkan HUD](../media/target-paperdoll-weapons.webp)
 
-- **Visibility-filtered target lock and paperdoll:** Target acquisition and cycling only track contenders inside the active visibility set (PVS) and line of sight. Holding the aiming cone builds lock percentage (`LOCK %`), displays range, speed, core health, and thermal level alongside the target's live 2D cell armor grid (`green` intact, `orange` damaged, `dark red` stripped), and projects circular ballistic lead pips per active weapon muzzle velocity.
-- **Weapon groups `1..6` and chain-fire matrix:** Mounted weapons bind independently across six selectable groups (`LMB` = `G1`, `RMB` = `G2`, `MMB` = `G3`, `Mouse4/5/6` = `G4..G6`, `G` = Alpha strike) with per-group chain-fire toggles (`HDR:CHAIN`). Picking up salvaged weapons mid-match auto-assigns them to open weapon groups while preserving existing player bindings.
+- **Visibility-filtered target lock and paperdoll:** Target acquisition and cycling only track contenders inside the active Potentially Visible Set (PVS) and unbroken line of sight. Holding the aiming cone builds lock percentage (`LOCK %`), displays range, speed, core health, and thermal level alongside the target's live 2D cell armor grid (`green` intact, `orange` damaged, `dark red` stripped, drawn via `FlagSolidRect`), and projects circular ballistic lead pips per active weapon muzzle velocity.
+- **Weapon groups `1..6` and chain-fire matrix:** Mounted weapons bind independently across six selectable groups (`LMB` = `G1`, `RMB` = `G2`, `MMB` = `G3`, keyboard keys `4`, `5`, `6` = `G4..G6`, `G` = Alpha strike). Clicking column headers `1..6` inside `WEAPONS [G1-G6]` toggles per-group chain-fire (`HDR:CHAIN`). Picking up salvaged weapons mid-match auto-assigns them to open weapon groups while preserving existing manual bindings.
 
-## Visual ANSI-104 & Mouse Controls Menu
+## Visual ANSI-104 & Mouse Controls Menu (`ControlsInputPane`)
 
 ![Visual ANSI-104 keyboard and 5-button mouse Controls menu in Settings showing 28 bound actions](../media/controls-ansi104.webp)
 
-`SettingsOverlay` adds a dedicated `Controls` tab alongside `Graphics`, mapping all `28` movement, weapon-group, targeting, and system actions onto an interactive ANSI-104 keyboard and 5-button mouse schematic with category filters (`ALL`, `MOVE`, `WEAPONS`, `TARGET`, `SYSTEM`), action/key search, click-to-rebind or drag-and-drop badge assignment, right-click secondary bindings, and immediate live apply with zero restart.
+`SettingsOverlay` adds `ControlsInputPane` on a dedicated `Controls` tab alongside `Graphics`, mapping all `28` movement, weapon-group, targeting, and system actions onto an interactive ANSI-104 keyboard and 5-button mouse schematic with category filters (`ALL`, `MOVE`, `WEAPONS`, `TARGET`, `SYSTEM`), action/key search, click-to-rebind or drag-and-drop badge assignment, right-click secondary bindings, and immediate live apply with zero restart. Like the rest of `SettingsOverlay`, `ControlsInputPane` currently renders through Godot `Control` nodes while awaiting the `Thing 2` migration below.
 
 ## Planned Migration Off Godot Modal Controls
 
