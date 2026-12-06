@@ -7,7 +7,7 @@ The initial Sion prototype sampled `swissALTI3D` at `3 m` (`1025 × 1025`) and r
 
 Both the `3,072 m × 3,072 m` Sion valley and the `1,536 m × 1,536 m` Desert arena now share one `192 m` tile lattice (`16 × 16` tiles on Sion, `8 × 8` on Desert) across simulation, GPU compute baking, physics collision, and network replication.
 
-![Sion 0.5 m swisstopo terrain with crater deformation and legacy building tiles](../media/sion-05m-dem.webp)
+![Sion 0.5 m swisstopo terrain with crater deformation around Sion building blocks](../media/sion-05m-dem.webp)
 
 ## `0.5 m` swisstopo DEM Ingestion
 
@@ -36,7 +36,7 @@ flowchart LR
 
 ## Lazy `Box3DPhysicsTileSync` & Persistent `CultCache` Scars
 
-In `RustToDust.Ymir`, `Box3DPhysicsTileSync` maps each `192 m` lattice cell to an independent `Ymir.Box3D` `StaticHeightField` body (`stableId 10_000..10_255` for terrain tiles; `11_000+` and `12_000+` reserved for upcoming destructible building and tree-trunk tiles) extracted from `385 × 385` float heights on demand:
+In `RustToDust.Ymir`, `Box3DPhysicsTileSync` maps each `192 m` lattice cell to an independent `Ymir.Box3D` `StaticHeightField` body (`stableId 10_000..10_255` for terrain tiles; `11_000+` for destructible building tiles and `12_000+` for tree-trunk tiles) extracted from `385 × 385` float heights on demand:
 
 1. **Demand paging:** Server `ArenaSession` mounts a `3 × 3` tile neighborhood (`halfTileRadius: 1`) around active contenders, single tiles (`0`) around stationary actors and descending orbital pods, and DDA-traversed tiles along weapon rays via `EnsureTilesAlongRay` before `CastRayClosest`.
 2. **Throttled crater rebuilds:** Dirty heightfields queue into `FlushDirtyHeightfields(maxTilesPerTick: 4)` so simultaneous barrage impacts rebuild at most four `192 m` patches per `60 Hz` step.

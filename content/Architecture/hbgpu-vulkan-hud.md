@@ -1,6 +1,6 @@
 ---
 title: Single-Draw-Call HarfBuzz hb-gpu Vulkan HUD
-description: How Rust to Dust renders all combat HUD typography, radar vectors, and target overlays in one Vulkan draw call at 0.229 ms on a GTX 1070 with zero steady-state GC allocations.
+description: How Rust to Dust renders all combat HUD typography, radar vectors, and target overlays in one Vulkan draw call at 0.20–0.22 ms on a GTX 1070 with zero steady-state GC allocations.
 ---
 
 Combat HUDs with shifting numeric readouts, world-projected lock boxes, radar blips, and multi-cell thermal schematics stress retained UI trees. Updating dozens of Godot `Control` labels and `_Draw()` widgets every frame rebuilds canvas items, fragments dynamic font atlases, allocates managed strings, and multiplies draw calls across the frame loop.
@@ -59,7 +59,7 @@ Euclidean box coverage for `FlagSolidRect` reduces to four scalar ALU operations
 
 $$\text{cov} = \text{clamp}\!\left(\min\!\left((500 - |v_{\text{em}}.x|)\,p_x,\ (500 - |v_{\text{em}}.y|)\,p_y\right) + 0.5,\ 0,\ 1\right)$$
 
-where $p = (1 / \|\nabla v_{\text{em}}.x\|,\ 1 / \|\nabla v_{\text{em}}.y\|)$ is the inverse em-per-pixel Jacobian derived once from `dFdx` and `dFdy`. On a GTX 1070 at `1080p`, the entire combat HUD pass completes in **`0.229 ms` GPU time** in **`1` draw call**.
+where $p = (1 / \|\nabla v_{\text{em}}.x\|,\ 1 / \|\nabla v_{\text{em}}.y\|)$ is the inverse em-per-pixel Jacobian derived once from `dFdx` and `dFdy`. On a GTX 1070 at `1080p`, the entire combat HUD pass completes in **`0.20–0.22 ms` GPU time** in **`1` draw call**.
 
 ## Thermal Raster Under Vector Brackets
 
@@ -67,4 +67,4 @@ In the lower-left schematic panel, `InventoryGridControl` pairs a stateless inte
 
 ## Planned Migration Off Godot Modal Controls
 
-Pre-match menu screens (`MainMenu`, `LobbyScreen`, `ServerBrowser`, `SettingsOverlay`, and the `[F9]` network debug panel) still rely on Godot `Control` nodes styled through `ImperialChrome` and `panel_chrome.gdshader`. Upcoming UI work migrates those modal panels and text inputs across the `thing_ffi` boundary into GameCult's `Thing 2` layout engine onto `HbGpuCanvas`, unifying the entire front end onto one renderer.
+Pre-match menu screens (`MainMenu`, `LobbyScreen`, `ServerBrowser`, `SettingsOverlay`, and the `[F9]` network debug panel) rely on Godot `Control` nodes styled through `ImperialChrome` and `panel_chrome.gdshader`, with `Menu → Settings → Graphics` driving live `0.5x`/`0.75x`/`1.0x` VFX scaling, step-scaled raymarch quality, SDFGI presets, and display mode. Upcoming UI work migrates those modal panels and text inputs across the `thing_ffi` boundary into GameCult's `Thing 2` layout engine onto `HbGpuCanvas`, unifying the entire front end onto one renderer.

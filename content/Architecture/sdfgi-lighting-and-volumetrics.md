@@ -41,7 +41,7 @@ Because $d_{\text{norm}}$ increases monotonically outward, displacing $d_{\text{
 
 ## Blast Advection (`rtd_flow_field`) & Live Graphics Settings
 
-`flow_field_step.glsl` updates a camera-snapped `64 × 24 × 64` `RGBA16F` volume (`3.0 m` voxels covering `192 × 72 × 192 m`) every frame, advecting planetary wind alongside radial `ShockShell` blast impulses (`rgb` velocity and `a` shock pressure). `AtmosphereSystem` publishes that `Texture3Drd` globally as `rtd_flow_field`, driving plume shear, shock cavity carving, `GpuSparksSystem`, `ParticlePool`, and upcoming tree wind shaders from one vector field.
+`flow_field_step.glsl` updates a camera-snapped `64 × 24 × 64` `RGBA16F` volume (`3.0 m` voxels covering `192 × 72 × 192 m`) every frame, advecting planetary wind alongside radial `ShockShell` blast impulses (`rgb` velocity and `a` shock pressure). `AtmosphereSystem` publishes that `Texture3Drd` globally as `rtd_flow_field`, driving plume shear, shock cavity carving, `GpuSparksSystem`, `ParticlePool`, and tree wind shaders from one vector field.
 
 ![Settings -> Graphics modal overlay with live-applied VFX resolution, sample count, and SDFGI controls](../media/settings-graphics.webp)
 

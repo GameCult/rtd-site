@@ -6,14 +6,15 @@ description: Salvage-grid vehicular and mech combat in a 3 km Swiss Alpine valle
 <section class="rtd-hero">
   <div class="rtd-hero-rail">
     <span>SION SECTOR // 46.2331N 7.3606E</span>
-    <span>BUILD // rtd-20261206-86b6ec0</span>
+    <span>BUILD // rtd-20261206-1e86aaf</span>
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
     <p>Salvage-grid vehicular and mech combat across a 3 km Swiss Alpine valley around Sion. Twelve contenders drop in by orbital pod inside a shrinking ring, fighting rival pilots and gilded Imperial spectators while bolting salvaged weapons onto live thermal chassis mid-match.</p>
     <div class="rtd-hero-actions">
-      <a class="rtd-btn rtd-btn-primary" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261206-86b6ec0/RustToDust-win64-rtd-20261206-86b6ec0.zip">DOWNLOAD WIN64 &middot; 151 MB</a>
-      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261206-86b6ec0">RELEASE NOTES // 86B6EC0</a>
+      <a class="rtd-btn rtd-btn-primary" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261206-1e86aaf/RustToDust-win64-rtd-20261206-1e86aaf.zip">DOWNLOAD WIN64 &middot; 145.2 MiB</a>
+      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261206-1e86aaf">RELEASE NOTES // 1E86AAF</a>
+      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261206-1e86aaf/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
   </div>
 </section>
@@ -59,7 +60,7 @@ Every vehicle and mech is simulated as a physical 2D thermal grid:
 - **Localized armor and module stripping:** Incoming shots hit specific grid cells mapped from the impact point on the hull. Once a cell's armor strips to zero, overflow damage hits the core hull and any hardpoint whose supporting cells are all destroyed goes offline; on bipedal and quadruped walkers, leg armor loss slows movement and turning.
 - **Field salvage and multi-stage weapons:** Destroyed hulls and orbital supply drops scatter 9 human salvage modules, 6 Imperial Tourist parts, and procedurally rolled multi-stage weapons—from airburst flak and prism lances to MIRV sub-munition carriers and loitering laser drones. Pull alongside a crate or wreck to bolt salvaged gear straight into an open hardpoint or swap into an intact chassis mid-match.
 
-That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley centered on Sion alongside a `1,536 m × 1,536 m` desert testbed. Artillery craters, blast scorches, and tire tracks stamp straight into the shared `192 m` terrain grid, altering physics collision and surviving from match to match in a persistent scar cache.
+That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley centered on Sion alongside a `1,536 m × 1,536 m` desert testbed. Artillery craters, blast scorches, and tire tracks stamp straight into the shared `192 m` terrain grid, altering physics collision and surviving from match to match in a persistent scar cache. Across Sion, `2,319` multi-zone watertight buildings fracture under heavy fire and collapse when load-bearing walls fail, while `6,500` swisstopo-mapped trees bend in blast wind, char under shell fire, or snap beneath heavy walkers.
 
 </section>
 
@@ -73,7 +74,7 @@ That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley centered o
   <a class="rtd-index-card" href="/Architecture/">
     <span class="rtd-index-kicker">01 // ARCHITECTURE</span>
     <span class="rtd-index-title">Subsystem Teardowns</span>
-    <span class="rtd-index-desc">Six engineering teardowns: single-draw-call Vulkan HUD, 0.5 m swisstopo terrain and tiled physics, lighting and volumetric plumes, thermal-grid netcode, upright mech walkers, and destructible Sion buildings.</span>
+    <span class="rtd-index-desc">Six shipped engineering teardowns: single-draw-call Vulkan HUD, 0.5 m swisstopo terrain and tiled physics, lighting and volumetric plumes, thermal-grid netcode, upright mech walkers, and destructible Sion buildings with swisstopo foliage.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
   <a class="rtd-index-card" href="/Lore/">
