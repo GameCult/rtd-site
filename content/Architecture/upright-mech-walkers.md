@@ -17,9 +17,14 @@ flowchart LR
 
 Previously, box colliders balanced by virtual righting torques caught on Sion's `0.5 m` elevation terraces and fought contact impulses on steep slopes. Now `ArenaSession` spawns each walker as a vertical `AddCapsule` rigid body with `LockAngularX | LockAngularZ | DisableContactRecycling` so the `Box3D` solver resolves wall deflection directly without reusing stale contact manifolds across vertical steps.
 
-`WalkerSurfaceProbe` queries both `TerrainField` and `Box3D` static geometry—including intact flat Sion building roofs—so `PreStepWalker` clears `0.65 m` curbs and masonry rubble with `TryStep` and `PostStepWalker` holds unified ride height via `Reground` (`0.75 m`) across crests and rooftop edges. `PostStepWalker` also computes a damped `PelvisOffset`—blending lateral weight shift toward the planted leg, stride vaulting, sprint crouch, slope height adjustment, and heel compression—paired with a second-order damped torso spring (`SecondaryLean`, `±8°` per axis on bipeds; `<= 12°` support-plane alignment plus `<= 2.5°` dynamic lean for `<= 14.5°` combined tilt on dorsal quadrupeds) driven by horizontal acceleration, turn rate, and leg damage, replicated in `SnapshotCodec` at `+5 B` per walker. `VehicleRigAnimator` applies that offset and lean to the visual chassis rig while transforming world-space `FootNormal` by the inverse body rotation so foot plates stay flush on slopes and roofs.
+`WalkerSurfaceProbe` queries both `TerrainField` and `Box3D` static geometry—including intact flat Sion building roofs—so `PreStepWalker` clears `0.65 m` curbs and masonry rubble with `TryStep` and `PostStepWalker` holds unified ride height via `Reground` (`0.75 m`) across crests and rooftop edges.
 
-Locking pitch and roll in `Box3D` trades physical toppling dynamics for deterministic stair, curb, and flat-roof traversal across all `7` chassis weights, keeping inertia cues inside the clamped `±8°` dynamic lean envelope.
+To preserve weight cues on an upright capsule, `PostStepWalker` computes two visual offsets that replicate inside `SnapshotCodec` at `+5 B` per walker:
+
+- **`PelvisOffset`:** A damped vertical and lateral offset blending weight shift toward the planted leg, stride vaulting, sprint crouch, slope height adjustment, and heel compression.
+- **`SecondaryLean`:** A second-order damped torso spring driven by horizontal acceleration, turn rate, and leg damage. Bipeds clamp dynamic lean to `±8°` per axis; dorsal quadrupeds align up to `12°` with the support plane plus `<= 2.5°` of dynamic lean (`<= 14.5°` combined tilt).
+
+`VehicleRigAnimator` applies both offsets to the chassis rig while transforming world-space `FootNormal` by the inverse body rotation so foot plates stay flush on slopes and roofs. Locking pitch and roll in `Box3D` removes physical toppling across all `7` chassis weights so stairs, curbs, and flat roofs traverse deterministically while visible inertia stays within each chassis type's lean limits.
 
 ## 3D Spherical Foot Reach, Cliff Pull-In & `±PI` `HipRoll`
 
