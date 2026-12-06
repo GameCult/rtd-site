@@ -388,6 +388,10 @@ iframe.pdf {
   text-transform: uppercase;
 }
 
+.page article .rtd-hero-copy h1 a.anchor {
+  display: none;
+}
+
 .page article .rtd-hero-copy p {
   margin: 0;
   max-width: 58ch;
@@ -573,6 +577,40 @@ iframe.pdf {
   font-size: 0.92rem;
   line-height: 1.72;
   color: var(--rtd-ink);
+}
+
+body:not([data-slug="index"]) .page article,
+.rtd-panel {
+  padding: 1.5rem 1.75rem;
+  margin: 1.5rem 0;
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--rtd-border);
+  box-sizing: border-box;
+}
+
+.rtd-panel > :first-child {
+  margin-top: 0;
+}
+
+.rtd-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.page article p:has(> img) {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+.page article img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--rtd-border);
+  background: var(--rtd-ground);
+  box-sizing: border-box;
 }
 
 .page article p,
@@ -832,6 +870,11 @@ ul.toc-content.overflow > li > a.in-view {
 }
 
 @media (max-width: 720px) {
+  body:not([data-slug="index"]) .page article,
+  .rtd-panel {
+    padding: 1.1rem 1rem;
+  }
+
   .page {
     padding: 0 0.9rem;
   }
@@ -879,7 +922,7 @@ ul.toc-content.overflow > li > a.in-view {
 
 @media (max-width: 560px) {
   .rtd-telemetry {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
   }
 
   .rtd-telemetry-cell {
@@ -888,5 +931,9 @@ ul.toc-content.overflow > li > a.in-view {
 
   .rtd-telemetry-value {
     font-size: 0.76rem;
+  }
+
+  .rtd-telemetry-endpoint code {
+    white-space: nowrap;
   }
 }

@@ -42,6 +42,8 @@ description: Salvage-grid vehicular and mech combat in a 3 km Swiss Alpine valle
 
 ![Jackal buggy engaging gilded Imperial walkers on the Sion valley floor under a single-draw-call Vulkan HUD](media/hud-hbgpu-sion.webp)
 
+<section class="rtd-panel">
+
 ## What the Game Is
 
 *Rust to Dust* drops 12 contenders—solo or in squads—into a live arena ring. The last contender or squad left standing after final-ring orbital redeployments close wins the match. On the ground, you pilot one of 15 chassis spanning wheeled buggies, tracked tanks, VTOL craft, four-legged walkers, and tall bipedal mechs. Around the perimeter orbit three tiers of Imperial spectators—heavy gilded Tourist walkers, agile Patron hunters, and stealthy Exemplar escorts—who stay neutral until provoked. Opening fire near them triggers a lethal hunt under live Imperial Broadcast commentary, while bringing one down drops high-tier Imperial weapons and multi-stage ordnance onto the field.
@@ -53,6 +55,8 @@ Every vehicle and mech is simulated as a physical 2D thermal grid:
 - **Field salvage and multi-stage weapons:** Destroyed hulls and orbital supply drops scatter 9 human salvage modules, 6 Imperial Tourist parts, and procedurally rolled multi-stage weapons—from airburst flak and prism lances to MIRV sub-munition carriers and loitering laser drones. Pull alongside a crate or wreck to bolt salvaged gear straight into an open hardpoint or swap into an intact chassis mid-match.
 
 That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley centered on Sion alongside a `1,536 m × 1,536 m` desert testbed. Artillery craters, blast scorches, and tire tracks stamp straight into the shared `192 m` terrain grid, altering physics collision and surviving from match to match in a persistent scar cache.
+
+</section>
 
 ![Sunlight and deep valley shadows across Sion Old Town and the Valère citadel during a skirmish](media/lighting-sdfgi-sion.webp)
 
