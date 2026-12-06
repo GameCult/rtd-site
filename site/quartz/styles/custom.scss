@@ -16,6 +16,9 @@ body {
   --rtd-ground: #0d100d;
   --rtd-plate: #141814;
   --rtd-plate-inner: #1b1f1b;
+  --rtd-glass: rgba(13, 16, 13, 0.8);
+  --rtd-glass-inner: rgba(20, 25, 20, 0.84);
+  --rtd-glass-hover: rgba(25, 31, 24, 0.88);
   --rtd-border: #3e4638;
   --rtd-olive: #9bb06a;
   --rtd-orange: #e08a4a;
@@ -49,6 +52,7 @@ html {
   width: 100%;
   scroll-behavior: smooth;
   overflow-x: clip;
+  background-color: var(--rtd-ground);
   font-family: var(--bodyFont);
   font-variant-numeric: tabular-nums;
 }
@@ -64,6 +68,21 @@ body {
   color: var(--rtd-ink);
   font-family: var(--bodyFont);
   font-variant-numeric: tabular-nums;
+}
+
+body.rtd-webgl-active {
+  background-color: transparent;
+  background-image: none;
+}
+
+#rtd-terrain-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
 }
 
 button,
@@ -100,6 +119,8 @@ iframe.pdf {
 }
 
 .page {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--rtd-column);
   margin: 0 auto;
@@ -151,7 +172,7 @@ iframe.pdf {
   flex-direction: column;
   width: 100%;
   padding-top: 1rem;
-  background: var(--rtd-ground);
+  background: transparent;
 }
 
 .rtd-masthead-top {
@@ -200,7 +221,8 @@ iframe.pdf {
   align-items: center;
   padding: 0.2rem 0.5rem;
   border: 1px solid var(--rtd-border);
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   color: var(--rtd-muted);
   font-size: 0.68rem;
   font-weight: 500;
@@ -215,7 +237,8 @@ iframe.pdf {
   align-items: stretch;
   gap: 0;
   border: 1px solid var(--rtd-border);
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
 }
 
 .rtd-nav a {
@@ -317,7 +340,8 @@ iframe.pdf {
 .rtd-hero {
   position: relative;
   margin-bottom: 1.25rem;
-  background-color: var(--rtd-plate);
+  background-color: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--rtd-border);
   --rtd-corner: linear-gradient(var(--rtd-olive), var(--rtd-olive));
   background-image:
@@ -340,7 +364,7 @@ iframe.pdf {
   gap: 0.4rem 1rem;
   padding: 0.55rem 1.25rem;
   border-bottom: 1px solid var(--rtd-border);
-  background: var(--rtd-plate-inner);
+  background: var(--rtd-glass-inner);
   color: var(--rtd-muted);
   font-size: 0.7rem;
   font-weight: 500;
@@ -348,24 +372,13 @@ iframe.pdf {
   text-transform: uppercase;
 }
 
-.rtd-hero-rail-tag {
-  color: var(--rtd-orange);
-}
-
-.rtd-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 296px;
-  gap: 1.5rem 2rem;
-  align-items: center;
+.rtd-hero-copy {
+  min-width: 0;
   padding: 1.5rem 1.5rem 1.6rem;
 }
 
-.rtd-hero-copy {
-  min-width: 0;
-}
-
 .page article .rtd-hero-copy h1 {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.75rem;
   font-family: var(--titleFont);
   font-size: clamp(1.8rem, 4vw, 2.75rem);
   font-weight: 700;
@@ -376,78 +389,11 @@ iframe.pdf {
 }
 
 .page article .rtd-hero-copy p {
-  margin: 0 0 1.25rem;
-  max-width: 56ch;
+  margin: 0;
+  max-width: 58ch;
   color: var(--rtd-ink);
-  font-size: 0.92rem;
-  line-height: 1.72;
-}
-
-.rtd-spec-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  border: 1px solid var(--rtd-border);
-  background: var(--rtd-border);
-}
-
-.rtd-spec-strip > div {
-  padding: 0.5rem 0.75rem;
-  background: var(--rtd-ground);
-  min-width: 0;
-}
-
-.rtd-spec-strip dt {
-  margin: 0 0 0.2rem;
-  color: var(--rtd-muted);
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.rtd-spec-strip dd {
-  margin: 0;
-  color: var(--rtd-olive);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.rtd-hero-schematic {
-  width: 100%;
-  max-width: 296px;
-  justify-self: end;
-}
-
-.rtd-radar-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.rtd-radar-svg text.rtd-svg-muted {
-  fill: var(--rtd-muted);
-  font-family: var(--codeFont);
-  font-size: 8px;
-  letter-spacing: 0.08em;
-}
-
-.rtd-radar-svg text.rtd-svg-olive {
-  fill: var(--rtd-olive);
-  font-family: var(--codeFont);
-  font-size: 8px;
-  letter-spacing: 0.08em;
-}
-
-.rtd-radar-svg text.rtd-svg-orange {
-  fill: var(--rtd-orange);
-  font-family: var(--codeFont);
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.94rem;
+  line-height: 1.68;
 }
 
 /* Live Telemetry Strip */
@@ -455,10 +401,11 @@ iframe.pdf {
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1.15fr) auto auto auto minmax(0, 1.35fr);
-  gap: 1px;
+  gap: 0;
   margin: 1.25rem 0 2rem;
+  overflow: hidden;
   border: 1px solid var(--rtd-border);
-  background: var(--rtd-border);
+  background: transparent;
 }
 
 .rtd-telemetry-cell {
@@ -468,11 +415,13 @@ iframe.pdf {
   gap: 0.25rem;
   min-width: 0;
   padding: 0.65rem 0.9rem;
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
+  box-shadow: -1px 0 0 var(--rtd-border), 0 -1px 0 var(--rtd-border);
 }
 
 .rtd-telemetry-link {
-  background: var(--rtd-plate-inner);
+  background: var(--rtd-glass-inner);
 }
 
 .rtd-telemetry-label {
@@ -537,7 +486,8 @@ iframe.pdf {
   gap: 0.55rem;
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--rtd-border);
-  background-color: var(--rtd-plate);
+  background-color: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   --rtd-card-corner: linear-gradient(var(--rtd-border), var(--rtd-border));
   background-image:
     var(--rtd-card-corner), var(--rtd-card-corner), var(--rtd-card-corner), var(--rtd-card-corner),
@@ -558,7 +508,7 @@ iframe.pdf {
 .page article a.rtd-index-card.internal:hover,
 .page article a.rtd-index-card.internal:focus-visible {
   border-color: var(--rtd-olive);
-  background-color: var(--rtd-plate-inner);
+  background-color: var(--rtd-glass-hover);
   --rtd-card-corner: linear-gradient(var(--rtd-olive), var(--rtd-olive));
   color: var(--rtd-ink);
 }
@@ -716,7 +666,8 @@ iframe.pdf {
 .page article blockquote {
   margin: 1.25rem 0;
   padding: 0.85rem 1.1rem;
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--rtd-border);
   border-left: 2px solid var(--rtd-orange);
 }
@@ -724,7 +675,8 @@ iframe.pdf {
 .page article pre {
   max-width: 100%;
   overflow-x: auto;
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--rtd-border);
   border-left: 2px solid var(--rtd-olive);
   border-radius: 0;
@@ -759,7 +711,8 @@ iframe.pdf {
   margin: 0;
   padding: 0;
   border-collapse: collapse;
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--rtd-border);
   font-size: 0.84rem;
 }
@@ -790,7 +743,8 @@ iframe.pdf {
 
 .rtd-alert {
   padding: 0.75rem 1rem;
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--rtd-border);
   border-left: 2px solid var(--rtd-red);
 }
@@ -806,7 +760,8 @@ iframe.pdf {
 /* Table of Contents */
 .toc {
   padding: 0.9rem 1.1rem;
-  background: var(--rtd-plate);
+  background: var(--rtd-glass);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--rtd-border);
 }
 
@@ -876,18 +831,6 @@ ul.toc-content.overflow > li > a.in-view {
   }
 }
 
-@media (max-width: 820px) {
-  .rtd-hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-
-  .rtd-hero-schematic {
-    justify-self: start;
-    max-width: 320px;
-  }
-}
-
 @media (max-width: 720px) {
   .page {
     padding: 0 0.9rem;
@@ -900,9 +843,10 @@ ul.toc-content.overflow > li > a.in-view {
   .rtd-nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
+    gap: 0;
     width: 100%;
-    background: var(--rtd-border);
+    overflow: hidden;
+    background: transparent;
   }
 
   .rtd-nav a {
@@ -910,7 +854,8 @@ ul.toc-content.overflow > li > a.in-view {
     padding: 0.5rem 0.45rem;
     font-size: 0.72rem;
     border-left: 0;
-    background: var(--rtd-plate);
+    background: var(--rtd-glass);
+    box-shadow: -1px 0 0 var(--rtd-border), 0 -1px 0 var(--rtd-border);
   }
 
   .rtd-compass-svg {
@@ -923,12 +868,8 @@ ul.toc-content.overflow > li > a.in-view {
     font-size: 0.64rem;
   }
 
-  .rtd-hero-grid {
+  .rtd-hero-copy {
     padding: 1.15rem 0.95rem 1.25rem;
-  }
-
-  .rtd-spec-strip {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .rtd-index-grid {

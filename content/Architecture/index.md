@@ -1,13 +1,13 @@
 ---
 title: Architecture
-description: Engineering teardowns and captures for Rust to Dust subsystems.
+description: Technical architecture and subsystem dossiers for Rust to Dust.
 ---
 
-Subsystem teardowns authored by Nibu. Each slot below tracks an upcoming technical document and capture set:
+Technical dossiers covering core subsystems are incoming:
 
-1. **`hb-gpu` Vulkan HUD** — GPU-driven cockpit/HUD rendering pipeline and frame telemetry.
-2. **`0.5 m` swisstopo DEM + Box3D + `CultCache` scar ledger** — Alpine terrain ingestion, building footprints, and cached bake provenance.
-3. **Watertight CGA Sion city** — Procedural architectural grammar and manifold mesh generation.
-4. **Zero-ambient SDFGI + flow-field volumetrics** — Signed-distance global illumination and volumetric flow fields.
-5. **Upright mech walkers** — Articulated locomotion, stance balance, and chassis kinematics.
-6. **Win64 release** — Packaging, shipping layout, and server/client distribution.
+1. **`hb-gpu` Vulkan HUD** — GPU-driven cockpit instrumentation and frame telemetry.
+2. **Sion Terrain & Destruction** — `0.5 m` swisstopo DEM ingestion, building footprints, and persistent terrain deformation.
+3. **Watertight Sion City** — Procedural architectural grammar and manifold urban geometry.
+4. **Zero-Ambient SDFGI & Volumetrics** — Signed-distance global illumination and flow-field volumetric smoke.
+5. **Vehicles & Walkers** — Chassis suspension, articulated locomotion, and damage kinematics.
+6. **Multiplayer & Distribution** — Dedicated Sion lobby server (`UDP 3076`) and Win64 release packaging.

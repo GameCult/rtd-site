@@ -95,3 +95,15 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Sion Terrain & Building Data (`site/quartz/static/sion-dem.png`)
+================================================================
+
+Source: Federal Office of Topography swisstopo - ch.swisstopo.swissalti3d & ch.swisstopo.swissbuildings3d_3_0
+
+Provided under swisstopo Open Government Data (OGD) terms of use:
+https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices
+
+Elevation, urban building footprints, and hydrological masks derived from
+swisstopo datasets are packed into `site/quartz/static/sion-dem.png`.

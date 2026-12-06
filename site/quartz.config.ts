@@ -8,7 +8,10 @@ const RtdMeta: QuartzEmitterPlugin = () => ({
   async *emit() {},
   async *partialEmit() {},
   externalResources: () => ({
-    additionalHead: [() => h("meta", { name: "theme-color", content: "#0D100D" })],
+    additionalHead: [
+      () => h("meta", { name: "theme-color", content: "#0D100D" }),
+      () => h("script", { src: "/static/sion-hud.js", defer: true }),
+    ],
   }),
 })
 
