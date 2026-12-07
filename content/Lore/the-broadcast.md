@@ -29,9 +29,9 @@ Arena backers and perimeter enforcers piloting agile **Raptor** frames from elev
 
 ### Exemplars
 
-The quiet ones. Roughly a fifth of the ring consists of charcoal-and-crimson **Raptor** walkers tucked into reverse slopes and broken cover, carrying razor-low radar signatures and terrifying accuracy.
+The quiet ones. Roughly a fifth of the ring consists of charcoal-and-crimson **Raptor** walkers tucked into reverse slopes and broken cover, barely registering on radar and firing with terrifying accuracy.
 
-Where Tourists arrive in gilded battle armor and Patrons bolt on secondary flak and supercharged V8s, Exemplars push chosen constraint to the bone: a stock Raptor running three standard human salvage parts—a twin 20 mm autocannon, a salvaged diesel core, and a copper fin radiator. They ignore the noise until provoked, close hard once engaged, and drop at most a scrap of welded plate if someone actually brings one down. When a contender forces an Exemplar to wake, the broadcast booth drops its smirk: *"An exemplar accepts the provocation of Contender 01. The gallery hushes."*
+Exemplars push chosen constraint further than the Patrons, doing without flak scatterguns or supercharged V8s. Each pilots a stock Raptor stripped to three standard human salvage parts: a twin 20 mm autocannon, a salvaged diesel core, and a copper fin radiator. They ignore the noise until provoked, close hard once engaged, and drop at most a scrap of welded plate if someone actually brings one down. When a contender forces an Exemplar to wake, the broadcast booth drops its smirk: *"An exemplar accepts the provocation of Contender 01. The gallery hushes."*
 
 ## The Arenas
 
