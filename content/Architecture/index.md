@@ -3,7 +3,7 @@ title: Architecture
 description: Engineering teardowns and captures for Rust to Dust subsystems.
 ---
 
-Six subsystem teardowns covering core systems on the live `RustToDust` engine stack (`Godot 4.7.2` Forward+ Vulkan, `Ymir.Box3D` rigid-body physics, `CultNet` multiplayer, and `HarfBuzz 15.2.0` `hb-gpu`). Current Win64 build `rtd-20261207-9258557` passes `356/356` Release xUnit tests with `0` Vulkan `--gpu-validation` errors; see the [Release #4 notes](/) for the latest additions (live Sion weather, volumetric 3D clouds, on-hit Valère masonry breaches, rebuilt street junctions, and unified `49.152 km` CDLOD terrain) whose dedicated teardowns are next in queue.
+Six subsystem teardowns covering core systems on the live `RustToDust` engine stack (`Godot 4.7.2` Forward+ Vulkan, `Ymir.Box3D` rigid-body physics, `CultNet` multiplayer, and `HarfBuzz 15.2.0` `hb-gpu`). Current Win64 build `rtd-20261207-6afbb1c` passes `367/367` Release xUnit tests with `0` Vulkan `--gpu-validation` errors; see the [Release #4 notes](/) for the latest additions (live Sion weather, volumetric 3D clouds, on-hit Valère masonry breaches, rebuilt street junctions, and unified `49.152 km` CDLOD terrain) whose dedicated teardowns are next in queue.
 
 ## Shipped Subsystems
 
