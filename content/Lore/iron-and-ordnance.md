@@ -25,8 +25,6 @@ Contenders can climb out of any battered frame and mount an intact hull mid-matc
 | **Quadrupeds** | **Manticore**, **Bastion** | Articulated scorpion walker with a folding tail (`Manticore`) and a heavy armored tortoise siege platform (`Bastion`). |
 | **Bipeds** | **Kestrel**, **Raptor**, **Spectre**, **Breaker**, **Paladin** | Digitigrade scout (`Kestrel`), agile reverse-jointed skirmisher (`Raptor`), faceted stealth hunter (`Spectre`), heavy oleo-strut brawler (`Breaker`), and towering stepped-armor assault mech (`Paladin`). |
 
-*(A sixteenth hull, the modified stealth **Exemplar** frame, belongs strictly to the ring's elite ambushers.)*
-
 ## Salvage Iron and Looted Gilt
 
 Standard human salvage keeps the valley floor loud and smoky: light machine guns, twin 20 mm autocannons, scrap flak, 105 mm recoilless rifles, salvaged diesels, supercharged V8s, copper fin radiators, and welded scrap plate. It runs cheap, heats predictably, and bolts onto anything with space to spare.
