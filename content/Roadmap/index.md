@@ -1,26 +1,26 @@
 ---
 title: Roadmap
-description: What is in build for Release #6, queued next for playtests, and planned on the road ahead for Rust to Dust.
+description: Upcoming Rust to Dust releases, near-term playtest features, and longer-term plans.
 ---
 
-What is built and being verified for the next drop, what comes right after it, and where the game is heading. For what you can download and play right now, grab [Release #5](https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261208-29d53b2) on the [front page](/). No fabricated release dates here—milestones graduate from this page when they pass live playtests.
+*Rust to Dust* ships updates when features survive live playtests rather than on calendar promises. To play right now, download [Release #5](https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261208-29d53b2) or check the [front page](/) for gameplay clips.
 
-| Horizon | Focus | Status |
+| Stage | Headline Focus | Status |
 | :--- | :--- | :--- |
-| **Next Up (Release #6)** | Sion city overhaul, anti-camping BR loot & field repairs, live heat layer, smooth orbital drops, frame-hitch fixes | **In Build & Verification** |
-| **Queued Next** | Heavy mech weight & committed peeking, physical ditch scramble & map trap sweep, multi-core sim throughput, Trios squad tow | **Designed & In Flight** |
-| **Longer Horizon** | Full industrial soundscape pass, native menu & match-history flow, expanded chassis/ordnance & arena rotation | **Planned** |
+| **Release #6** | Sion city rebuild, contested loot & field repairs, heat system, smooth drops & streaming | **In Final Testing** |
+| **Next Up** | Heavy mech momentum, physical ditch recovery, full-match performance, Trios squad play | **Active Development** |
+| **Further Ahead** | Full audio overhaul, native menus & match history, new chassis, weapons & arenas | **Planned** |
 
 ---
 
-## 1. Next Up — Release #6 (In Build)
+## 1. Release #6 — In Final Testing
 
-Everything in this milestone is built or in final verification for the next Win64 download and multiplayer server update.
+These upgrades are built and going through final verification for the next Windows build and multiplayer server update.
 
-- **Sion City Three-Track Overhaul:** Continuous paved aprons closing sidewalk-to-building ditches, tempered-glass Swiss bus shelters and street markings, late-summer Valais trees with furrowed bark and clumped meadows, live valley fog shared across terrain, trees, and grass, flush hillside foundations, and abandoned-city Old Town night floodlights.
-- **Anti-Camping Loot & Field Repairs:** Drop-in rim loot shifts to light and medium skirmishers, while heavy assault hulls and high-tier Imperial weapons arrive in contested center-ring Patron waves. Adds two field-repair drops—common slow heal-over-time patches and rare instant core kits that also drop hull temperature—and closes chassis-swap armor farming.
-- **Live Thermal Combat:** Weapon fire builds real heat with a cooldown lockout window once pushed over limit, overheated engines cut top speed across walkers, wheeled, tracked, and VTOL rigs, and live steam vents plus HUD heat warnings telegraph when a mech is running hot.
-- **Smoother Orbital Drops & Frame Pacing:** Unified drop-pod motion and camera tracking eliminate multiplayer descent jitter, daytime fog stops triggering glowing floodlight cones, and background city streaming plus collision prewarming smooth out mid-match hitches.
+- **Sion City Rebuild:** Sidewalks now meet building walls cleanly without snag trenches, hillsides seat flush on steep slopes, and the city gains tempered-glass Swiss bus shelters, street markings, furrowed-bark Valais trees, and clumped meadow grass. Valley fog blends evenly across terrain, trees, and grass, daytime fog no longer triggers glowing floodlight cones, and blacked-out Old Town alleys run on Imperial corner floodlights at night.
+- **Anti-Camping Loot & Field Repairs:** Outer-rim drop loot focuses on light and medium skirmishers, while heavy assault hulls and high-tier Imperial weapons arrive inside contested center-ring Patron supply drops. Two repair pickups join the pool—common slow heal-over-time patches and rare instant core kits that also cool the hull—while chassis swaps can no longer be cycled to farm free armor.
+- **Heat & Overheat Lockouts:** Sustained weapon fire now builds punishing heat that locks hot hardpoints until they cool back down. Overheated engines cut top speed across walkers, wheeled, tracked, and VTOL rigs, with cockpit steam vents and HUD warnings telegraphing when a machine is running hot.
+- **Smooth Drops & Hitch-Free Streaming:** Unified drop-pod motion and camera tracking eliminate multiplayer descent jitter. City tiles and physics geometry now load in the background to cut mid-match stutters.
 
 <div class="rtd-reel-grid">
   <figure class="rtd-reel-card">
@@ -68,19 +68,23 @@ Everything in this milestone is built or in final verification for the next Win6
 
 ---
 
-## 2. Queued Next — Near-Term Playtest Milestones
+## 2. Next Up — Active Development
 
-- **Heavy Mech Weight & Committed Peeking:** Mass-scaled acceleration, yaw inertia, and direction-reversal hysteresis so multi-ton walkers and heavy hulls move with real weight and corner peeking requires commitment. Turret aiming stays crisp, and humans and AI bots pilot under the exact same physics.
-- **Physical Ditch Recovery & Sion Trap Sweep:** Holding low-gear scramble slowly levers a wedged mech out of blast craters, trenches, and retaining walls at the cost of speed, heat, and exposure—paired with an automated map audit removing accidental soft-lock pockets across Sion.
-- **Multi-Core Sim & Data-Oriented Hot Paths:** Parallel bot decision passes, contiguous grid and contact tables, batched mesh buffer uploads, and multi-threaded rigid-body stepping for steadier high-refresh performance in full matches.
-- **Trios Squad Play & Re-Evolved Bots:** Squadmate tow-winch pull-outs for wedged teammates, squad target pings, and a fresh autonomous bot training cycle against heavy chassis inertia, live thermal lockouts, and contested center drops.
+Work queued right behind Release #6 targets how heavy machines feel to pilot and how full matches hold up under fire.
+
+- **Heavy Mech Momentum & Committed Peeking:** Acceleration, turning, and direction changes will scale with hull tonnage so multi-ton walkers and heavy chassis can no longer jiggle back and forth around corners faster than their legs can stride. Turret aiming stays sharp, and humans and AI bots pilot under the exact same physics.
+- **Physical Ditch Recovery & Stuck-Spot Cleanup:** Engaging low-gear scramble slowly levers a stuck mech out of blast craters and trenches or over low retaining walls at the cost of speed, heat, and exposure. Alongside it, an automated geometry audit clears accidental stuck pockets across Sion.
+- **High-Framerate Full Matches:** Spreading bot thinking, mesh uploads, and rigid-body physics across available CPU cores keeps framerates steady on high-refresh monitors during crowded firefights.
+- **Trios Squad Play & Retrained Bots:** Squadmates gain tow-winch pull-outs for stuck teammates and target pings, while AI pilots go through a fresh training cycle so they master heavy-chassis momentum, heat lockouts, and contested center drops.
 
 ---
 
-## 3. Longer Horizon — Road to Public Playtests
+## 3. Further Ahead — Planned
 
-- **Industrial Soundscape Overhaul:** Grounded hydraulic strain, heavy footfalls, distance-attenuated urban cannon echoes, collapsing-masonry rumble, and cockpit thermal alarms.
-- **Native Menu, Lobby & Match History Flow:** Replacing temporary overlay menus with crisp native UI, persistent match-history and leaderboard views, and scheduled public playtest weekends.
-- **Expanded Chassis, Ordnance & Arenas:** Additional weight classes and modular salvage weapons alongside new real-world and frontier arenas joining Sion and the Desert Proving Ground.
+Longer-term milestones moving *Rust to Dust* toward wider public playtests.
 
-Want the engineering details behind the map pipeline, bot league, and networking? Dive into [Architecture](/Architecture/).
+- **Industrial Audio Overhaul:** Heavy footfalls, hydraulic strain under load, cannon echoes carrying across city blocks, collapsing masonry rumble, and sharper cockpit thermal alarms.
+- **Native Menus, Match History & Public Playtests:** Temporary overlay screens give way to native menus, persistent match history and leaderboards, and scheduled public playtest weekends.
+- **Expanded Chassis, Ordnance & Arenas:** New weight classes and modular salvage weapons join the roster alongside additional real-world and frontier arenas next to Sion and the Desert Proving Ground.
+
+For the engineering behind the map pipeline, bots, and networking, see [Architecture](/Architecture/).
