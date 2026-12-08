@@ -3,7 +3,7 @@ title: Architecture
 description: Engineering teardowns and captures for Rust to Dust subsystems.
 ---
 
-Eight engineering teardowns covering the `RustToDust` stack (`Godot 4.7.2` Forward+ Vulkan, `Ymir.Box3D` rigid-body physics, `CultNet` UDP networking, `Thing 2` declarative menu UI, and `HarfBuzz 15.2.0` `hb-gpu` Vulkan text and HUD rendering). Pages 3 through 8 describe subsystems shipped in live Win64 Release #5 (`rtd-20261208-29d53b2`, `ProtocolVersion 4`); pages 1 and 2 also document merged next-build city-pipeline and `ProtocolVersion 5` battle-royale milestones.
+Eight engineering teardowns covering the `RustToDust` stack (`Godot 4.7.2` Forward+ Vulkan, `Ymir.Box3D` rigid-body physics, `CultNet` UDP networking, `HarfBuzz 15.2.0` `hb-gpu` Vulkan text and HUD rendering, and planned `Thing 2` menu migration). Pages 3 through 8 describe subsystems shipped in live Win64 Release #5 (`rtd-20261208-29d53b2`, `ProtocolVersion 4`); pages 1 and 2 also document merged next-build city-pipeline and `ProtocolVersion 5` battle-royale milestones.
 
 ## Subsystems
 

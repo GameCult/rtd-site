@@ -57,7 +57,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">LIVE FIREFIGHTS</span>
-      <p class="rtd-reel-line">Anger a patrolling Imperial AI walker and survive while shells shatter the block around you.</p>
+      <p class="rtd-reel-line">Anger a patrolling Imperial walker and survive while shells tear open the block around you.</p>
     </figcaption>
   </figure>
 
@@ -83,7 +83,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">NIGHT FLOODLIGHTS</span>
-      <p class="rtd-reel-line">Hunt through blacked-out Old Town alleys swept by harsh Imperial corner floodlights.</p>
+      <p class="rtd-reel-line">Blacked-out Old Town alleys swept by harsh Imperial corner floodlights.</p>
     </figcaption>
   </figure>
 
@@ -94,7 +94,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">DESTRUCTIBLE CITY</span>
-      <p class="rtd-reel-line">Blast through any Sion apartment wall until unsupported upper floors crash into rubble.</p>
+      <p class="rtd-reel-line">Sion apartment walls blow open until upper floors crash into rubble.</p>
     </figcaption>
   </figure>
 
@@ -105,7 +105,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">REAL ALPINE VALLEY</span>
-      <p class="rtd-reel-line">Climb steep vineyard hillsides and Sion rooftops built straight from real Swiss survey data.</p>
+      <p class="rtd-reel-line">Steep vineyard hillsides and Sion rooftops built straight from real Swiss survey data.</p>
     </figcaption>
   </figure>
 
@@ -127,7 +127,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">STREET-LEVEL AMBUSH</span>
-      <p class="rtd-reel-line">Wait out patrols behind Swiss glass bus shelters, or shatter them mid-ambush.</p>
+      <p class="rtd-reel-line">Duck behind Swiss glass bus shelters, or shatter them mid-ambush.</p>
     </figcaption>
   </figure>
 </div>

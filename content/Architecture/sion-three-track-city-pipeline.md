@@ -3,7 +3,7 @@ title: Sion 3 km × 3 km Three-Track City Pipeline
 description: Story-partitioned Sion CGA facades, continuous global road aprons, glass PostAuto shelters, analytic terrain frustum culling, Late-Summer Valais trees with matching live fog, polygon-contained hillside DEM sampling, and the 104.7 MiB Sion asset budget.
 ---
 
-Building a playable `3,072 m × 3,072 m` recreation of Sion, Valais from swisstopo geospatial datasets combines a shared terrain-elevation base (`swissALTI3D` DEM, ortho imagery, and LiDAR micro-normals) with three coordinated city-asset tracks: **Buildings & Facades**, **Streets, Aprons & Civic Props**, and **Foliage & Hillside Grounding**. The entire packaged map—elevation grids, LEADR micro-normals, `3,168` destructible buildings, `116.8 km` of curbed streets, `12,362` civic props, and `6,500` LiDAR-placed trees—fits in **`104.7 MiB`** (`109,815,230` bytes) on disk.
+Building a playable `3,072 m × 3,072 m` recreation of Sion, Valais from swisstopo geospatial datasets combines a shared terrain-elevation base (`swissALTI3D` DEM, ortho imagery, and LiDAR micro-normals) with three coordinated city-asset tracks: **Buildings & Facades**, **Streets, Aprons & Civic Props**, and **Valais Trees & Foliage**. The entire packaged map—elevation grids, LEADR micro-normals, `3,168` destructible buildings, `116.8 km` of curbed streets, `12,362` civic props, and `6,500` LiDAR-placed trees—fits in **`104.7 MiB`** (`109,815,230` bytes) on disk.
 
 ![Elevated view over Sion Old Town crépi facades, Cathédrale spire, olive Late-Summer Valais trees, and terraced Clavau hillsides](../media/sion-oldtown-valais-trees.webp)
 
@@ -25,7 +25,7 @@ flowchart LR
 
 - **Cavity-seated slabs and clean exterior reveals:** Floor slabs sit inside the exterior wall cavity so exterior facades stay continuous without slab-seam bands or buried ground-floor windows. Upper stories carry `3,381` cantilevered concrete balconies and `2,772` overhanging roof eaves checked against live terrain clearance.
 - **District facade shaders:** Residential blocks in Old Town and central Sion render textured Swiss *crépi* plaster with recessed window reveals, pale stone sills, off-white casements, and closed or half-lowered *stores* (external louvered shutters). Vissigen apartment blocks use uniform board-formed concrete across every wall, while Ronquoz and SBB rail and industrial yards render corrugated steel walls over concrete dados with frosted clerestory bands and level roller doors.
-- **Polygon-contained steep-hillside DEM sampling:** Early bakes sampled elevation over a `5 × 5` axis-aligned bounding box around each footprint, which spilled outside concave or L-shaped hillside footprints and stretched concrete plinths down steep Clavau and Valère slopes. The baker now samples strictly inside each footprint polygon (`shapely.contains_xy` over a `9 × 9` grid, `representative_point()`, and up to `64` edge segments along walls longer than `5 m`). On sloped terrain, near-field `LOD1` buildings extrude a concrete foundation plinth down to the lowest sampled footprint height so walls never float; distant `LOD2` tile GLBs split that concrete plinth into its own flush `0.000 m` material sub-mesh so transitions from `LOD2` to `LOD1` stay seamless without streaking plaster down hillsides.
+- **Polygon-contained steep-hillside DEM sampling:** Early bakes sampled elevation over a `5 × 5` axis-aligned bounding box around each footprint, which spilled outside concave or L-shaped hillside footprints and stretched concrete plinths down steep Clavau and Valère slopes. The baker now samples strictly inside each footprint polygon (`shapely.contains_xy` over a `9 × 9` grid, `representative_point()`, and up to `64` edge segments along walls longer than `5 m`). On sloped terrain, the engine's near-field destructible tile meshes (`LOD1`, `city_*.rcga`) extrude a concrete foundation plinth down to the lowest sampled footprint height so walls never float; the distant merged tile meshes (`LOD2`, `city_lod2_*.glb`) split that concrete plinth into its own flush `0.000 m` material sub-mesh so transitions from `LOD2` to `LOD1` stay seamless without streaking plaster down hillsides.
 
 ## 2. Continuous Global Road Aprons & Civic Props
 
@@ -33,8 +33,8 @@ flowchart LR
 
 ![Sunlit transparent glass PostAuto shelter, Swiss yellow bus zigzag along granite curb, paved urban apron, and Sion apartment block](../media/sion-postauto-shelter-zigzag.webp)
 
-- **Continuous global urban aprons:** Sidewalks and building-to-curb infill aprons solve against one continuous global height field (audited to `<= 5 cm` continuity and `< 45°` slope), closing raw terrain gaps along Rue du Grand-Pont and sloped downtown corners.
-- **Swiss street markings & civic props:** Bus-stop yellow zigzags are tagged per side and held `>= 3.5 m` clear of junction mouths, crosswalks, and continuous edge lines. `WorldPropRenderer` renders the `62` PostAuto shelters across two dedicated MultiMesh batches—an opaque batch for the bronze frame, timber bench, timetable vitrine, and yellow stop totem, plus a separate alpha-blended batch for the tempered-glass panes—while additional MultiMesh batches draw La Poste mailboxes, Clavau vine trellises, dark municipal street lanterns, and flow-animated Valais/Sion flags.
+- **Continuous global urban aprons:** Sidewalks and building-to-curb infill aprons solve against one continuous global height field (audited to vertical step error `<= 5 cm` and `< 45°` slope), closing raw terrain gaps along Rue du Grand-Pont and sloped downtown corners.
+- **Swiss street markings & civic props:** Bus-stop yellow zigzags are tagged per side and held `>= 3.5 m` clear of junction mouths, crosswalks, and continuous edge lines. `WorldPropRenderer` splits the `62` PostAuto shelters across two dedicated MultiMesh batches: one opaque batch for the bronze frame, timber bench, timetable vitrine, and yellow stop totem, and one alpha-blended batch for the tempered-glass panes. Separate MultiMesh batches draw La Poste mailboxes, Clavau vine trellises, dark municipal street lanterns, and flow-animated Valais/Sion flags.
 
 ## 3. Late-Summer Valais Trees & Furrowed Bark PBR
 
@@ -45,13 +45,15 @@ flowchart LR
 
 ## 4. Runtime Culling, Meadow Shading & Night Lighting
 
-At runtime, three Vulkan systems keep the baked city consistent across camera jumps, weather shifts, and night matches:
+At runtime, analytic culling, meadow shading, and synchronized night lighting keep the baked city consistent across camera jumps, weather shifts, and night matches:
 
 - **Analytic 6-plane terrain frustum:** Godot's built-in `Camera3D.GetFrustum()` can lag by one frame after rapid camera turns or programmatic jumps. `TerrainQuadtree.BuildAnalyticFrustumPlanes` computes six inward-pointing unit-normal planes directly from the active camera basis and FOV (`1.03×` safety margin) so terrain and road tiles never pop on fast pans.
-- **Clumped meadow drifts with shared weather lighting:** GPU-instanced `GroundCoverCompositorEffect` scatters clumped alpine meadow grass across valley fields and embankments (`0.68–0.83 ms` GPU on a GTX 1070) using the same live `AtmosphereSystem` lighting and valley-fog globals (`rtd_lighting_env`, `rtd_weather_surface`) read by terrain and tree shaders. Under heavy `OvercastFog` or `NightClear`, meadow understory fades smoothly into pale valley mist or dark moonlight without leaving charcoal silhouette blobs.
+- **Clumped meadow drifts with shared weather lighting:** GPU-instanced `GroundCoverCompositorEffect` scatters clumped alpine meadow grass across valley fields and embankments (`0.68–0.83 ms` GPU on a GTX 1070) using the same live `AtmosphereSystem` lighting and valley-fog globals (`rtd_lighting_env`, `rtd_weather_surface`) read by terrain and tree shaders. Under heavy overcast fog or clear night skies, meadow understory fades smoothly into pale valley mist or dark moonlight without leaving charcoal silhouette blobs.
 - **Abandoned-city night lighting:** At night, municipal street lanterns stay dark while `20` Imperial corner floodlight towers rake cold beams across evacuated Old Town facades and cobblestones, synchronized across networked matches.
 
 ![Pont de Chandoline cable-stayed pylons and poplars emerging from live overcast Valais valley fog over clumped meadow grass](../media/sion-chandoline-overcast-fog.webp)
+
+Under clear night conditions, municipal lamps remain dark and Imperial floodlight towers provide the sole street-level illumination across Old Town:
 
 ![Evacuated Sion Old Town Rue de Lausanne at night lit solely by Imperial floodlight tower beams over crépi facades and cobblestones](../media/sion-oldtown-night-floodlights.webp)
 
