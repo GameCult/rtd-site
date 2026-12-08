@@ -440,6 +440,7 @@ iframe.pdf {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  margin: 0;
   border: 1px solid var(--rtd-border);
   background: var(--rtd-plate);
   overflow: hidden;
