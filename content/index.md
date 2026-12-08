@@ -53,10 +53,12 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
       <video autoplay loop muted playsinline poster="media/reel-sion-combat-poster.webp">
         <source src="media/reel-sion-combat.webm" type="video/webm" />
       </video>
-      <span class="rtd-reel-badge">LIVE</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">LIVE FIREFIGHTS</span>
+      <div class="rtd-reel-head">
+        <span class="rtd-reel-kicker">LIVE FIREFIGHTS</span>
+        <span class="rtd-reel-badge">LIVE</span>
+      </div>
       <p class="rtd-reel-line">Anger a patrolling Imperial walker and survive while shells tear open the block around you.</p>
     </figcaption>
   </figure>
@@ -66,10 +68,12 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
       <video autoplay loop muted playsinline poster="media/reel-orbital-drop-poster.webp">
         <source src="media/reel-orbital-drop.webm" type="video/webm" />
       </video>
-      <span class="rtd-reel-badge">LIVE</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">ORBITAL DROP</span>
+      <div class="rtd-reel-head">
+        <span class="rtd-reel-kicker">ORBITAL DROP</span>
+        <span class="rtd-reel-badge">LIVE</span>
+      </div>
       <p class="rtd-reel-line">Twelve contenders plunge into Sion for a last-mech-standing battle royale inside a shrinking ring.</p>
     </figcaption>
   </figure>
@@ -79,10 +83,12 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
       <video autoplay loop muted playsinline poster="media/reel-sion-night-sweep-poster.webp">
         <source src="media/reel-sion-night-sweep.webm" type="video/webm" />
       </video>
-      <span class="rtd-reel-badge">NEXT BUILD</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">NIGHT FLOODLIGHTS</span>
+      <div class="rtd-reel-head">
+        <span class="rtd-reel-kicker">NIGHT FLOODLIGHTS</span>
+        <span class="rtd-reel-badge">NEXT BUILD</span>
+      </div>
       <p class="rtd-reel-line">Blacked-out Old Town alleys swept by harsh Imperial corner floodlights.</p>
     </figcaption>
   </figure>
@@ -90,10 +96,12 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
   <figure class="rtd-reel-card">
     <div class="rtd-reel-media">
       <img src="media/sion-oldtown-breach-slabs.webp" alt="Breached Sion Old Town building exposing interior 3D floor slabs, shattered windows, and Tourbillon on the cliff behind" loading="lazy" />
-      <span class="rtd-reel-badge">LIVE</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">DESTRUCTIBLE CITY</span>
+      <div class="rtd-reel-head">
+        <span class="rtd-reel-kicker">DESTRUCTIBLE CITY</span>
+        <span class="rtd-reel-badge">LIVE</span>
+      </div>
       <p class="rtd-reel-line">Sion apartment walls blow open until upper floors crash into rubble.</p>
     </figcaption>
   </figure>
@@ -101,10 +109,12 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
   <figure class="rtd-reel-card">
     <div class="rtd-reel-media">
       <img src="media/sion-oldtown-valais-trees.webp" alt="Sion Old Town plaster facades, Cathédrale spire, olive Valais trees, and terraced Alpine hillsides" loading="lazy" />
-      <span class="rtd-reel-badge">NEXT BUILD</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">REAL ALPINE VALLEY</span>
+      <div class="rtd-reel-head">
+        <span class="rtd-reel-kicker">REAL ALPINE VALLEY</span>
+        <span class="rtd-reel-badge">NEXT BUILD</span>
+      </div>
       <p class="rtd-reel-line">Steep vineyard hillsides and Sion rooftops built straight from real Swiss survey data.</p>
     </figcaption>
   </figure>
@@ -112,10 +122,12 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
   <figure class="rtd-reel-card">
     <div class="rtd-reel-media">
       <img src="media/sion-chandoline-overcast-fog.webp" alt="Pont de Chandoline cable-stayed pylons emerging from live overcast Valais valley fog over meadow grass" loading="lazy" />
-      <span class="rtd-reel-badge">NEXT BUILD</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">LIVE SION WEATHER</span>
+      <div class="rtd-reel-head">
+        <span class="rtd-reel-kicker">LIVE SION WEATHER</span>
+        <span class="rtd-reel-badge">NEXT BUILD</span>
+      </div>
       <p class="rtd-reel-line">Use live Alpine valley fog and passing storms to flank heavier walkers unseen.</p>
     </figcaption>
   </figure>
@@ -123,10 +135,12 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
   <figure class="rtd-reel-card">
     <div class="rtd-reel-media">
       <img src="media/sion-postauto-shelter-zigzag.webp" alt="Sunlit Swiss glass bus shelter, yellow bus lane markings, and Sion apartment block" loading="lazy" />
-      <span class="rtd-reel-badge">NEXT BUILD</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">STREET-LEVEL AMBUSH</span>
+      <div class="rtd-reel-head">
+        <span class="rtd-reel-kicker">STREET-LEVEL AMBUSH</span>
+        <span class="rtd-reel-badge">NEXT BUILD</span>
+      </div>
       <p class="rtd-reel-line">Duck behind Swiss glass bus shelters, or shatter them mid-ambush.</p>
     </figcaption>
   </figure>

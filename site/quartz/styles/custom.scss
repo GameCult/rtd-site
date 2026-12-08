@@ -137,6 +137,7 @@ iframe.pdf {
 
 .page > #quartz-body .sidebar.left,
 .page > #quartz-body > hr,
+.page > #quartz-body .center > hr,
 .page-listing,
 .external-icon {
   display: none;
@@ -470,31 +471,35 @@ iframe.pdf {
   object-fit: cover;
 }
 
-.rtd-reel-badge {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  padding: 0.18rem 0.5rem;
-  border: 1px solid var(--rtd-border);
-  background: rgba(13, 16, 13, 0.9);
-  color: var(--rtd-olive);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
 .rtd-reel-bar {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.35rem;
   padding: 0.75rem 0.95rem;
+}
+
+.rtd-reel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .rtd-reel-kicker {
   color: var(--rtd-orange);
   font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rtd-reel-badge {
+  flex-shrink: 0;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--rtd-border);
+  background: var(--rtd-plate-inner);
+  color: var(--rtd-olive);
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
