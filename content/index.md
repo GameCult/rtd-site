@@ -55,10 +55,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
       </video>
     </div>
     <figcaption class="rtd-reel-bar">
-      <div class="rtd-reel-head">
-        <span class="rtd-reel-kicker">LIVE FIREFIGHTS</span>
-        <span class="rtd-reel-badge">LIVE</span>
-      </div>
+      <span class="rtd-reel-kicker">LIVE FIREFIGHTS</span>
       <p class="rtd-reel-line">Anger a patrolling Imperial walker and survive while shells tear open the block around you.</p>
     </figcaption>
   </figure>
@@ -70,26 +67,8 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
       </video>
     </div>
     <figcaption class="rtd-reel-bar">
-      <div class="rtd-reel-head">
-        <span class="rtd-reel-kicker">ORBITAL DROP</span>
-        <span class="rtd-reel-badge">LIVE</span>
-      </div>
+      <span class="rtd-reel-kicker">ORBITAL DROP</span>
       <p class="rtd-reel-line">Twelve contenders plunge into Sion for a last-mech-standing battle royale inside a shrinking ring.</p>
-    </figcaption>
-  </figure>
-
-  <figure class="rtd-reel-card">
-    <div class="rtd-reel-media">
-      <video autoplay loop muted playsinline poster="media/reel-sion-night-sweep-poster.webp">
-        <source src="media/reel-sion-night-sweep.webm" type="video/webm" />
-      </video>
-    </div>
-    <figcaption class="rtd-reel-bar">
-      <div class="rtd-reel-head">
-        <span class="rtd-reel-kicker">NIGHT FLOODLIGHTS</span>
-        <span class="rtd-reel-badge">NEXT BUILD</span>
-      </div>
-      <p class="rtd-reel-line">Blacked-out Old Town alleys swept by harsh Imperial corner floodlights.</p>
     </figcaption>
   </figure>
 
@@ -98,50 +77,8 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
       <img src="media/sion-oldtown-breach-slabs.webp" alt="Breached Sion Old Town building exposing interior 3D floor slabs, shattered windows, and Tourbillon on the cliff behind" loading="lazy" />
     </div>
     <figcaption class="rtd-reel-bar">
-      <div class="rtd-reel-head">
-        <span class="rtd-reel-kicker">DESTRUCTIBLE CITY</span>
-        <span class="rtd-reel-badge">LIVE</span>
-      </div>
+      <span class="rtd-reel-kicker">DESTRUCTIBLE CITY</span>
       <p class="rtd-reel-line">Sion apartment walls blow open until upper floors crash into rubble.</p>
-    </figcaption>
-  </figure>
-
-  <figure class="rtd-reel-card">
-    <div class="rtd-reel-media">
-      <img src="media/sion-oldtown-valais-trees.webp" alt="Sion Old Town plaster facades, Cathédrale spire, olive Valais trees, and terraced Alpine hillsides" loading="lazy" />
-    </div>
-    <figcaption class="rtd-reel-bar">
-      <div class="rtd-reel-head">
-        <span class="rtd-reel-kicker">REAL ALPINE VALLEY</span>
-        <span class="rtd-reel-badge">NEXT BUILD</span>
-      </div>
-      <p class="rtd-reel-line">Steep vineyard hillsides and Sion rooftops built straight from real Swiss survey data.</p>
-    </figcaption>
-  </figure>
-
-  <figure class="rtd-reel-card">
-    <div class="rtd-reel-media">
-      <img src="media/sion-chandoline-overcast-fog.webp" alt="Pont de Chandoline cable-stayed pylons emerging from live overcast Valais valley fog over meadow grass" loading="lazy" />
-    </div>
-    <figcaption class="rtd-reel-bar">
-      <div class="rtd-reel-head">
-        <span class="rtd-reel-kicker">LIVE SION WEATHER</span>
-        <span class="rtd-reel-badge">NEXT BUILD</span>
-      </div>
-      <p class="rtd-reel-line">Use live Alpine valley fog and passing storms to flank heavier walkers unseen.</p>
-    </figcaption>
-  </figure>
-
-  <figure class="rtd-reel-card">
-    <div class="rtd-reel-media">
-      <img src="media/sion-postauto-shelter-zigzag.webp" alt="Sunlit Swiss glass bus shelter, yellow bus lane markings, and Sion apartment block" loading="lazy" />
-    </div>
-    <figcaption class="rtd-reel-bar">
-      <div class="rtd-reel-head">
-        <span class="rtd-reel-kicker">STREET-LEVEL AMBUSH</span>
-        <span class="rtd-reel-badge">NEXT BUILD</span>
-      </div>
-      <p class="rtd-reel-line">Duck behind Swiss glass bus shelters, or shatter them mid-ambush.</p>
     </figcaption>
   </figure>
 </div>
@@ -159,8 +96,14 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     <span class="rtd-index-desc">Sion valley history, factions, and Imperial Broadcast field dossiers.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
+  <a class="rtd-index-card" href="/Roadmap/">
+    <span class="rtd-index-kicker">03 // ROADMAP</span>
+    <span class="rtd-index-title">Upcoming Builds</span>
+    <span class="rtd-index-desc">In-development Sion upgrades, weather, and next-build previews.</span>
+    <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
+  </a>
   <a class="rtd-index-card" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases">
-    <span class="rtd-index-kicker">03 // RELEASES</span>
+    <span class="rtd-index-kicker">04 // RELEASES</span>
     <span class="rtd-index-title">Win64 Builds</span>
     <span class="rtd-index-desc">Win64 Release #5 downloads, changelogs, and SHA-256 checksums.</span>
     <span class="rtd-index-cue">OPEN FORGEJO -&gt;</span>

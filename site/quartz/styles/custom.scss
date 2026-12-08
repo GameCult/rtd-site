@@ -474,32 +474,13 @@ iframe.pdf {
 .rtd-reel-bar {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.25rem;
   padding: 0.75rem 0.95rem;
-}
-
-.rtd-reel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
 }
 
 .rtd-reel-kicker {
   color: var(--rtd-orange);
   font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.rtd-reel-badge {
-  flex-shrink: 0;
-  padding: 0.12rem 0.45rem;
-  border: 1px solid var(--rtd-border);
-  background: var(--rtd-plate-inner);
-  color: var(--rtd-olive);
-  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -590,7 +571,7 @@ iframe.pdf {
 /* Directory Index Grid */
 .rtd-index-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -1006,6 +987,10 @@ ul.toc-content.overflow > li > a.in-view {
     border-left: 0;
     background: var(--rtd-plate);
     box-shadow: -1px 0 0 var(--rtd-border), 0 -1px 0 var(--rtd-border);
+  }
+
+  .rtd-nav .rtd-nav-quiet {
+    grid-column: 1 / -1;
   }
 
   .rtd-compass-svg {

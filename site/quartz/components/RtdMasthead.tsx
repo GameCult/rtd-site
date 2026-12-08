@@ -5,6 +5,7 @@ const routes = [
   { code: "01", label: "OVERVIEW", slug: "index" as FullSlug, prefix: "index" },
   { code: "02", label: "ARCHITECTURE", slug: "Architecture/index" as FullSlug, prefix: "Architecture" },
   { code: "03", label: "LORE", slug: "Lore/index" as FullSlug, prefix: "Lore" },
+  { code: "04", label: "ROADMAP", slug: "Roadmap/index" as FullSlug, prefix: "Roadmap" },
 ]
 
 const compassDegrees = Array.from({ length: 73 }, (_, i) => i * 5)
