@@ -6,17 +6,17 @@ description: Salvage-grid vehicular and mech combat in a 3 km Swiss Alpine valle
 <section class="rtd-hero">
   <div class="rtd-hero-rail">
     <span>SION SECTOR // 46.2331N 7.3606E</span>
-    <span>BUILD // rtd-20261207-6afbb1c</span>
+    <span>BUILD // rtd-20261208-29d53b2</span>
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
     <p>Salvage-grid vehicular and mech combat across a 3 km Swiss Alpine valley around Sion. Twelve contenders drop in by orbital pod inside a shrinking ring, fighting rival pilots and gilded Imperial spectators while bolting salvaged weapons onto live thermal chassis mid-match.</p>
     <div class="rtd-hero-actions">
-      <a class="rtd-btn rtd-btn-primary" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261207-6afbb1c/RustToDust-win64-rtd-20261207-6afbb1c.zip">DOWNLOAD WIN64 &middot; 162.3 MiB</a>
-      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261207-6afbb1c">RELEASE NOTES // 6AFBB1C</a>
-      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261207-6afbb1c/SHA256SUMS.txt">SHA256SUMS</a>
+      <a class="rtd-btn rtd-btn-primary" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261208-29d53b2/RustToDust-win64-rtd-20261208-29d53b2.zip">DOWNLOAD WIN64 &middot; 251.4 MiB</a>
+      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261208-29d53b2">RELEASE NOTES // 29D53B2</a>
+      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261208-29d53b2/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
-    <p style="margin-top: 0.9rem;">Extract the Win64 archive (<code>170,149,222</code> bytes, SHA-256 <code>f6c0b8da9cf1da3eda75c184cc857867f60a1be908979549aa992998e121217f</code>), run <code>RustToDust.exe</code>, and join <code>"Yggdrasil Sion Lobby"</code> at <code>159.195.114.249:3076</code> (<code>rtd.gamecult.org:3076</code>) or launch a solo match against bots offline. The live lobby runs <code>ProtocolVersion 2</code> (<code>ClientVersion "rtd-7a"</code>), so older Release #3 (<code>"rtd-6a"</code>) clients must update to connect; live Sion weather is enabled on the server.</p>
+    <p style="margin-top: 0.9rem;">Extract the Win64 archive (<code>263,566,466</code> bytes, SHA-256 <code>aa6421395f4fed924a1b782952d46d66e02797128fab62dcf8cdaf7d9716abd8</code>), run <code>RustToDust.exe</code>, and join <code>"Yggdrasil Sion Lobby"</code> at <code>159.195.114.249:3076</code> (<code>rtd.gamecult.org:3076</code>) or launch a solo match against bots offline. The live lobby runs <code>ProtocolVersion 4</code> (<code>ClientVersion "rtd-9a"</code>), so older Release #4 (<code>"rtd-7a"</code>) clients must update to connect; live Sion weather is enabled on the server.</p>
   </div>
 </section>
 
@@ -63,17 +63,15 @@ Every vehicle and mech is simulated as a physical 2D thermal grid:
 
 That combat plays out over a `3,072 m × 3,072 m` Swiss Alpine valley built from swisstopo (Switzerland's national topographic survey) elevation data centered on Sion alongside a `1,536 m × 1,536 m` desert testbed. Artillery craters, blast scorches, and tire tracks deform the ground, alter vehicle and projectile collision, and carry over across rounds until a server reset. Across Sion, `3,168` destructible buildings (`29,011` structural zones)—including Tourbillon, Valère, Cathédrale, Stade de Tourbillon, Gare SBB, the walkable and destructible Pont de Chandoline with open underpasses, and Clavau dry-stone vineyard walls—peel from exterior plaster down to fieldstone cobbles, clay brick, concrete rebar, and gneiss before collapsing when load-bearing walls fail. They sit along `116.8 km` of curbed urban Swiss streets, `3,992` hillside dirt tracks, `12,362` roadside props (PostAuto shelters, vine trellises, and wind- and blast-animated 13-star Valais flags), and `6,500` mapped trees that bend in blast wind, char under shell fire, or snap beneath heavy walkers.
 
-## Release #4 Notes (`rtd-20261207-6afbb1c`)
+## Release #5 Notes (`rtd-20261208-29d53b2`)
 
-Build `rtd-20261207-6afbb1c` passes `367/367` Release xUnit tests with `0` Vulkan `--gpu-validation` errors and `0` stderr errors on the exported Win64 executable. The live `"Yggdrasil Sion Lobby"` at `159.195.114.249:3076` (`rtd.gamecult.org:3076`) runs `ProtocolVersion 2` (`ClientVersion "rtd-7a"`) with live Sion weather enabled. Dedicated teardowns for the new Release #4 systems are queued next; see [Architecture](Architecture/) for the underlying subsystem baselines.
+Build `rtd-20261208-29d53b2` passes `125/125` Sion city/destruction tests and `123/123` bot/league Release xUnit tests, with `0` bytes of stderr across both exported Win64 windowed gates (Main Menu and Solo Sion orbital drop). The live `"Yggdrasil Sion Lobby"` at `159.195.114.249:3076` (`rtd.gamecult.org:3076`) runs `ProtocolVersion 4` (`ClientVersion "rtd-9a"`) with live Sion weather enabled. See [Architecture](Architecture/) for the underlying subsystem baselines.
 
-- **Live Sion weather, night fighting, and 3D clouds:** Matches pull live Sion meteorological data from Open-Meteo by default (overridable in `GAME` settings) to set time-of-day lighting, moonlit night visibility with vehicle headlamps, and storm or fog radar-lock range limits. Overhead, volumetric 3D raymarched cumulonimbus clouds cast ground shadows and crepuscular godrays (`0.450 ms` clouds and `0.038 ms` godrays at `1080p` on a GTX 1070), while `16,384` GPU rain and snow particles mask cleanly under roofs and bridges.
-- **On-hit Valère masonry breaches:** Fortified Valère curtain walls fracture on impact into `2 m × 2 m` cells of `84` interlocking *opus emplecton* stones (two-faced stone masonry with a rubble core, instanced from a single `1.418 MiB` baked cell template). Unsupported upper courses cascade down to the parapet coping, collapsed masonry stamps persistent limestone rubble mounds and slope-aligned stone piles onto the ground, breach edges seal with solid mitered end-caps, and static `Ymir.Box3D` wall colliders swap in place with zero added active physics slots.
-- **Sion street junctions and `0.50 m` / `49.152 km` terrain:** Sion's road network rebuilds `517` filleted intersection clusters and `35` roundabouts (`0` overlapping decks, `0` collision mismatches) so road decks, curbs, and physics collision surfaces align cleanly. A single `49.152 km × 49.152 km` Continuous Distance-Dependent LOD (`CDLOD`) terrain keeps `0.50 m` vertex spacing up close and extends the `3 km` arena into distant Alpine ridges, paired with `139,264` GPU-indirect grass, scrub, and 3D limestone scree instances (`0.13 ms` GPU).
-- **Flat-roof structures:** Commercial and industrial flat roofs add 3D perimeter parapets, stairhead bulkheads, HVAC units, skylight ridges, and angled Valais solar arrays.
-- **Oak copses and momentum-driven tree toppling:** Sion adds multi-stem oak copses alongside single-trunk trees, and tree breaking now evaluates hull momentum (`mass × speed`) to topple full canopies physically.
-- **Stock-hull Exemplar escorts:** Imperial Exemplar escorts drop their custom frames and fight in the stock `Raptor` mech fitted with three standard human salvage parts (an autocannon, a diesel core, and a copper radiator), relying on stealth and accurate gunnery instead of exclusive hull stats.
-- **Tactical radar and `GAME` settings:** The combat HUD adds a `400 m` heading-up 3D tactical radar and crate/supply-drop beacons. A new `GAME` settings tab saves player callsign and default weather preferences between runs.
+- **One-story Sion buildings and whole-city facades:** All `3,168` Sion buildings (`43,500` structural zones) are rebaked into one-story wall bays with cavity-seated floor slabs, removing exterior slab seams and buried ground-floor windows. Residential blocks render continuous Valais *crépi* plaster with recessed reveals, pale sills, off-white casements, closed and half-lowered external *stores*, `3,381` upper-floor cantilevered concrete balconies, and `2,772` overhanging roof eaves; Vissigen uses board-formed concrete with anodized windows and Ronquoz/SBB uses corrugated steel halls with concrete dados, frosted clerestory bands, and level roller doors.
+- **City-wide multi-material destruction kits:** Concrete with rebar, masonry, steel, timber, and floor slabs fracture and expose material-appropriate breach geometry across all Sion districts, paired with shared CC0 PBR textures on walls, cliffs (with distance-octave anti-tiling), streets, sidewalks, granite curbs, and SBB rail ballast.
+- **Nocturnal intersection floodlights:** Twenty corner floodlight towers illuminate evacuated Sion streets at night, synchronized across networked matches.
+- **Thing 2 UI and HarfBuzz-GPU text:** Main Menu, Lobby, Server Browser, Settings, and the interactive ANSI-104 Controls diagram run on Thing 2 and HarfBuzz-GPU, removing legacy Godot font and panel chrome assets.
+- **50-promotion tactical bot roster:** Offline Solo and live server matches now field evolved Utility, GOAP, and BehaviorTree champions trained across `50` promoted ArenaBench generations, with per-group thermal weapon cycling, pitched ballistic lead, ordnance dodge, and Sion cover peeking.
 
 </section>
 
