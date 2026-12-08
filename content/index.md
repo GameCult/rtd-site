@@ -1,6 +1,6 @@
 ---
 title: Rust to Dust
-description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip weapons off smoking wrecks, and bolt them onto your mech mid-fight.
+description: Twelve-player orbital-drop mech combat across a destructible Swiss city. Strip guns off smoking wrecks and bolt them onto your mech mid-fight.
 ---
 
 <section class="rtd-hero">
@@ -10,7 +10,7 @@ description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip wea
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
-    <p>Drop from orbit into a destructible Swiss city, rip weapons off smoking wrecks, and bolt them straight onto your chassis mid-fight.</p>
+    <p>Twelve pilots drop from orbit into a destructible Swiss city. Strip guns off smoking wrecks and bolt them onto your mech mid-fight.</p>
     <div class="rtd-hero-actions">
       <a class="rtd-btn rtd-btn-primary" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261208-29d53b2/RustToDust-win64-rtd-20261208-29d53b2.zip">DOWNLOAD WIN64 &middot; 251.4 MiB</a>
       <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261208-29d53b2">RELEASE NOTES // #5</a>
@@ -57,7 +57,7 @@ description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip wea
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">LIVE FIREFIGHTS</span>
-      <p class="rtd-reel-line">Provoke gilded Imperial walkers, shatter buildings, and bolt salvaged guns under fire.</p>
+      <p class="rtd-reel-line">Anger a patrolling Imperial AI walker and survive while shells shatter the block around you.</p>
     </figcaption>
   </figure>
 
@@ -70,7 +70,7 @@ description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip wea
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">ORBITAL DROP</span>
-      <p class="rtd-reel-line">Twelve contenders drop by pod into a 3 km Swiss valley.</p>
+      <p class="rtd-reel-line">Twelve contenders plunge into Sion for a last-mech-standing battle royale inside a shrinking ring.</p>
     </figcaption>
   </figure>
 
@@ -83,7 +83,7 @@ description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip wea
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">NIGHT FLOODLIGHTS</span>
-      <p class="rtd-reel-line">Evacuated Old Town streets go dark under sweeping Imperial tower beams.</p>
+      <p class="rtd-reel-line">Hunt through blacked-out Old Town alleys swept by harsh Imperial corner floodlights.</p>
     </figcaption>
   </figure>
 
@@ -94,18 +94,18 @@ description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip wea
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">DESTRUCTIBLE CITY</span>
-      <p class="rtd-reel-line">Blow walls off 3,168 Sion buildings down to bare slabs and rubble.</p>
+      <p class="rtd-reel-line">Blast through any Sion apartment wall until unsupported upper floors crash into rubble.</p>
     </figcaption>
   </figure>
 
   <figure class="rtd-reel-card">
     <div class="rtd-reel-media">
-      <img src="media/sion-oldtown-valais-trees.webp" alt="Sion Old Town plaster facades, Cathédrale spire, olive Late-Summer Valais trees, and terraced Clavau hillsides" loading="lazy" />
+      <img src="media/sion-oldtown-valais-trees.webp" alt="Sion Old Town plaster facades, Cathédrale spire, olive Valais trees, and terraced Alpine hillsides" loading="lazy" />
       <span class="rtd-reel-badge">NEXT BUILD</span>
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">REAL ALPINE VALLEY</span>
-      <p class="rtd-reel-line">Every hillside block, vineyard terrace, and Valais tree built from swisstopo.</p>
+      <p class="rtd-reel-line">Climb steep vineyard hillsides and Sion rooftops built straight from real Swiss survey data.</p>
     </figcaption>
   </figure>
 
@@ -116,18 +116,18 @@ description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip wea
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">LIVE SION WEATHER</span>
-      <p class="rtd-reel-line">Real-time Alpine fog, cloud shadows, and rainstorms roll over the Rhône.</p>
+      <p class="rtd-reel-line">Use live Alpine valley fog and passing storms to flank heavier walkers unseen.</p>
     </figcaption>
   </figure>
 
   <figure class="rtd-reel-card">
     <div class="rtd-reel-media">
-      <img src="media/sion-postauto-shelter-zigzag.webp" alt="Sunlit glass PostAuto shelter, Swiss yellow bus zigzag, granite curb, and Sion apartment block" loading="lazy" />
+      <img src="media/sion-postauto-shelter-zigzag.webp" alt="Sunlit Swiss glass bus shelter, yellow bus lane markings, and Sion apartment block" loading="lazy" />
       <span class="rtd-reel-badge">NEXT BUILD</span>
     </div>
     <figcaption class="rtd-reel-bar">
-      <span class="rtd-reel-kicker">STREET-LEVEL DETAIL</span>
-      <p class="rtd-reel-line">Ambush through glass PostAuto shelters, granite curbs, and Swiss intersections.</p>
+      <span class="rtd-reel-kicker">STREET-LEVEL AMBUSH</span>
+      <p class="rtd-reel-line">Wait out patrols behind Swiss glass bus shelters, or shatter them mid-ambush.</p>
     </figcaption>
   </figure>
 </div>
@@ -136,19 +136,19 @@ description: Drop from orbit into a destructible 3 km Swiss Alpine city, rip wea
   <a class="rtd-index-card" href="/Architecture/">
     <span class="rtd-index-kicker">01 // ARCHITECTURE</span>
     <span class="rtd-index-title">Subsystem Teardowns</span>
-    <span class="rtd-index-desc">Vulkan HUD, swisstopo city pipeline, thermal chassis, and AI league.</span>
+    <span class="rtd-index-desc">Vulkan HUD, Sion city pipeline, thermal grids, and AI league.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
   <a class="rtd-index-card" href="/Lore/">
     <span class="rtd-index-kicker">02 // LORE</span>
     <span class="rtd-index-title">Setting &amp; World Notes</span>
-    <span class="rtd-index-desc">Sion theater history, factions, and Imperial Broadcast dossiers.</span>
+    <span class="rtd-index-desc">Sion valley history, factions, and Imperial Broadcast field dossiers.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
   <a class="rtd-index-card" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases">
     <span class="rtd-index-kicker">03 // RELEASES</span>
     <span class="rtd-index-title">Win64 Builds</span>
-    <span class="rtd-index-desc">Download Release #5, changelogs, and signed SHA-256 checksums.</span>
+    <span class="rtd-index-desc">Win64 Release #5 downloads, changelogs, and SHA-256 checksums.</span>
     <span class="rtd-index-cue">OPEN FORGEJO -&gt;</span>
   </a>
 </div>
