@@ -14,6 +14,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     <div class="rtd-hero-actions">
       <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/RustToDust-win64-v0.6.0.zip">DOWNLOAD WIN64 &middot; 254.5 MiB</a>
       <a class="rtd-btn" href="https://gamecult.itch.io/rtd">GET ON ITCH.IO</a>
+      <a class="rtd-btn" href="https://bifrost.gamecult.org/invite#C5GiKezvjgP45DBjZe75Oax9cT4oU1shEH9sGALBerU">JOIN #RTD CHAT</a>
       <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/tag/v0.6.0">RELEASE NOTES // v0.6.0</a>
       <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
