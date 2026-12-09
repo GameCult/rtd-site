@@ -9,5 +9,5 @@
 ## Build & Deploy
 
 - Heavy builds (`npm ci`, `build-site.mjs`) and deploys run on Yggdrasil via `scripts/deploy-yggdrasil.sh`, never on Starfire.
-- The Yggdrasil nginx vhost lives at `/etc/nginx/sites-available/rtd.gamecult.org.conf`, serving `/srv/rtd-site/current` and proxying read-only `GET /api/directory/{servers,health}` to `127.0.0.1:8835`.
+- The Yggdrasil nginx vhost lives at `/etc/nginx/sites-available/rtd.gamecult.org.conf`, serving `/srv/rtd-site/current` and proxying read-only `GET /api/directory/{servers,health}` to `127.0.0.1:8836`.
 - Never admit anything to Huginn from site bootstrap or verification passes.
