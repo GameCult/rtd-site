@@ -13,6 +13,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     <p>Twelve pilots drop from orbit into a destructible Swiss city. Strip guns off smoking wrecks and bolt them onto your mech mid-fight.</p>
     <div class="rtd-hero-actions">
       <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/RustToDust-win64-v0.6.0.zip">DOWNLOAD WIN64 &middot; 254.5 MiB</a>
+      <a class="rtd-btn" href="https://gamecult.itch.io/rtd">GET ON ITCH.IO</a>
       <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/tag/v0.6.0">RELEASE NOTES // v0.6.0</a>
       <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
