@@ -6,15 +6,15 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
 <section class="rtd-hero">
   <div class="rtd-hero-rail">
     <span>SION SECTOR // 46.2331N 7.3606E</span>
-    <span>RELEASE #5 // rtd-20261208-29d53b2</span>
+    <span>v0.6.0 // 11578d2</span>
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
     <p>Twelve pilots drop from orbit into a destructible Swiss city. Strip guns off smoking wrecks and bolt them onto your mech mid-fight.</p>
     <div class="rtd-hero-actions">
-      <a class="rtd-btn rtd-btn-primary" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261208-29d53b2/RustToDust-win64-rtd-20261208-29d53b2.zip">DOWNLOAD WIN64 &middot; 251.4 MiB</a>
-      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/tag/rtd-20261208-29d53b2">RELEASE NOTES // #5</a>
-      <a class="rtd-btn" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases/download/rtd-20261208-29d53b2/SHA256SUMS.txt">SHA256SUMS</a>
+      <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/RustToDust-win64-v0.6.0.zip">DOWNLOAD WIN64 &middot; 254.5 MiB</a>
+      <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/tag/v0.6.0">RELEASE NOTES // v0.6.0</a>
+      <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
     <p class="rtd-hero-hint">Unzip -> <code>RustToDust.exe</code> -> Drop in.</p>
   </div>
@@ -81,6 +81,48 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
       <p class="rtd-reel-line">Sion apartment walls blow open until upper floors crash into rubble.</p>
     </figcaption>
   </figure>
+
+  <figure class="rtd-reel-card">
+    <div class="rtd-reel-media">
+      <video autoplay loop muted playsinline poster="media/reel-sion-night-sweep-poster.webp">
+        <source src="media/reel-sion-night-sweep.webm" type="video/webm" />
+      </video>
+    </div>
+    <figcaption class="rtd-reel-bar">
+      <span class="rtd-reel-kicker">NIGHT FLOODLIGHTS</span>
+      <p class="rtd-reel-line">Blacked-out Old Town alleys swept by harsh Imperial corner floodlights.</p>
+    </figcaption>
+  </figure>
+
+  <figure class="rtd-reel-card">
+    <div class="rtd-reel-media">
+      <img src="media/sion-oldtown-valais-trees.webp" alt="Sion Old Town plaster facades, Cathédrale spire, olive Valais trees, and terraced Alpine hillsides" loading="lazy" />
+    </div>
+    <figcaption class="rtd-reel-bar">
+      <span class="rtd-reel-kicker">REAL ALPINE VALLEY</span>
+      <p class="rtd-reel-line">Steep vineyard hillsides and Sion rooftops built straight from real Swiss survey data.</p>
+    </figcaption>
+  </figure>
+
+  <figure class="rtd-reel-card">
+    <div class="rtd-reel-media">
+      <img src="media/sion-chandoline-overcast-fog.webp" alt="Pont de Chandoline cable-stayed pylons emerging from live overcast Valais valley fog over meadow grass" loading="lazy" />
+    </div>
+    <figcaption class="rtd-reel-bar">
+      <span class="rtd-reel-kicker">LIVE SION WEATHER</span>
+      <p class="rtd-reel-line">Use live Alpine valley fog and passing storms to flank heavier walkers unseen.</p>
+    </figcaption>
+  </figure>
+
+  <figure class="rtd-reel-card">
+    <div class="rtd-reel-media">
+      <img src="media/sion-postauto-shelter-zigzag.webp" alt="Sunlit Swiss glass bus shelter, yellow bus lane markings, and Sion apartment block" loading="lazy" />
+    </div>
+    <figcaption class="rtd-reel-bar">
+      <span class="rtd-reel-kicker">STREET-LEVEL AMBUSH</span>
+      <p class="rtd-reel-line">Duck behind Swiss glass bus shelters, or shatter them mid-ambush.</p>
+    </figcaption>
+  </figure>
 </div>
 
 <div class="rtd-index-grid">
@@ -99,13 +141,13 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
   <a class="rtd-index-card" href="/Roadmap/">
     <span class="rtd-index-kicker">03 // ROADMAP</span>
     <span class="rtd-index-title">Upcoming Builds</span>
-    <span class="rtd-index-desc">In-development Sion upgrades, weather, and next-build previews.</span>
+    <span class="rtd-index-desc">Multi-core match performance, Trios squad play, and audio overhaul.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
-  <a class="rtd-index-card" href="https://eureka.gamecult.org/forge/GameCult/RustToDust/releases">
+  <a class="rtd-index-card" href="https://github.com/GameCult/rtd-site/releases">
     <span class="rtd-index-kicker">04 // RELEASES</span>
     <span class="rtd-index-title">Win64 Builds</span>
-    <span class="rtd-index-desc">Win64 Release #5 downloads, changelogs, and SHA-256 checksums.</span>
-    <span class="rtd-index-cue">OPEN FORGEJO -&gt;</span>
+    <span class="rtd-index-desc">Win64 v0.6.0 downloads, changelogs, and SHA-256 checksums.</span>
+    <span class="rtd-index-cue">OPEN GITHUB -&gt;</span>
   </a>
 </div>
