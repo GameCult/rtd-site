@@ -6,17 +6,17 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
 <section class="rtd-hero">
   <div class="rtd-hero-rail">
     <span>SION SECTOR // 46.2331N 7.3606E</span>
-    <span>v0.6.0 // 11578d2</span>
+    <span>v0.7.0 // 09e8b51</span>
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
     <p>Twelve pilots drop from orbit into a destructible Swiss city. Strip guns off smoking wrecks and bolt them onto your mech mid-fight.</p>
     <div class="rtd-hero-actions">
-      <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/RustToDust-win64-v0.6.0.zip">DOWNLOAD WIN64 &middot; 254.5 MiB</a>
+      <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/RustToDust/releases/download/v0.7.0/RustToDust-win64-v0.7.0.zip">DOWNLOAD WIN64 &middot; 258.9 MiB</a>
       <a class="rtd-btn" href="https://gamecult.itch.io/rtd">GET ON ITCH.IO</a>
       <a class="rtd-btn" href="https://bifrost.gamecult.org/invite#C5GiKezvjgP45DBjZe75Oax9cT4oU1shEH9sGALBerU">JOIN #RTD CHAT</a>
-      <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/tag/v0.6.0">RELEASE NOTES // v0.6.0</a>
-      <a class="rtd-btn" href="https://github.com/GameCult/rtd-site/releases/download/v0.6.0/SHA256SUMS.txt">SHA256SUMS</a>
+      <a class="rtd-btn" href="https://github.com/GameCult/RustToDust/releases/tag/v0.7.0">RELEASE NOTES // v0.7.0</a>
+      <a class="rtd-btn" href="https://github.com/GameCult/RustToDust/releases/download/v0.7.0/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
     <p class="rtd-hero-hint">Unzip -> <code>RustToDust.exe</code> -> Drop in.</p>
   </div>
@@ -146,10 +146,10 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     <span class="rtd-index-desc">Multi-core match performance, Trios squad play, and audio overhaul.</span>
     <span class="rtd-index-cue">ACCESS CHANNEL -&gt;</span>
   </a>
-  <a class="rtd-index-card" href="https://github.com/GameCult/rtd-site/releases">
+  <a class="rtd-index-card" href="https://github.com/GameCult/RustToDust/releases">
     <span class="rtd-index-kicker">04 // RELEASES</span>
     <span class="rtd-index-title">Win64 Builds</span>
-    <span class="rtd-index-desc">Win64 v0.6.0 downloads, changelogs, and SHA-256 checksums.</span>
+    <span class="rtd-index-desc">Win64 v0.7.0 downloads, changelogs, and SHA-256 checksums.</span>
     <span class="rtd-index-cue">OPEN GITHUB -&gt;</span>
   </a>
 </div>
