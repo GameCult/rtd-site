@@ -110,7 +110,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">LIVE SION WEATHER</span>
-      <p class="rtd-reel-line">Use live Alpine valley fog and passing storms to flank heavier walkers unseen.</p>
+      <p class="rtd-reel-line">Real-time weather pulled from Sion, Switzerland—use Alpine fog and passing storms to flank heavier walkers unseen.</p>
     </figcaption>
   </figure>
 
