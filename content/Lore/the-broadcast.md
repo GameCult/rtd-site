@@ -39,7 +39,7 @@ Exemplars push chosen constraint further than the Patrons, doing without flak sc
 
 An alpine town in the Swiss Rhône valley turned into a `3 km × 3 km` orbital broadcast theater. The empire did not seize Sion; it bought the town out cleanly, paying well enough that every resident walked away a millionaire. Contenders drop between real-world limestone ridges and more than two thousand buildings—past the twin hills of the **Basilique de Valère** and **Château de Tourbillon**, across **Stade de Tourbillon**, down through Sion Old Town, and past **Guérite Brûlefer**.
 
-Within a broadcast season, Sion keeps its scars: artillery craters, blast scorches, and collapsed rubble stay stamped in the valley floor from one broadcast to the next, so each match fights across the wreckage of the last. Between seasons, imperial restoration crews rebuild the town from archival surveys like a heritage set, replacing shattered stone and facade work in time for the next opening drop. *(Elevation data grounded in real `0.5 m` Federal Office of Topography swisstopo terrain.)*
+Over a season, Sion keeps its scars: artillery craters, blast scorches, and collapsed rubble stay stamped in the valley floor from one broadcast to the next. Each match fights across the wreckage of the last. Between seasons, imperial restoration crews rebuild the town from archival surveys like a heritage set, replacing shattered stone and facade work in time for the next opening drop. *(Elevation data grounded in real `0.5 m` Federal Office of Topography swisstopo terrain.)*
 
 ### The Desert Ring
 
