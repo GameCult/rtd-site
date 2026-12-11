@@ -3,7 +3,7 @@ title: Sion 3 km × 3 km Three-Track City Pipeline
 description: Story-partitioned Sion CGA facades, continuous global road aprons, glass PostAuto shelters, analytic terrain frustum culling, Late-Summer Valais trees with matching live fog, polygon-contained hillside DEM sampling, and the 104.7 MiB Sion asset budget.
 ---
 
-Building a playable `3,072 m × 3,072 m` recreation of Sion, Valais from swisstopo geospatial datasets combines a shared terrain-elevation base (`swissALTI3D` DEM, ortho imagery, and LiDAR micro-normals) with three coordinated city-asset tracks: **Buildings & Facades**, **Streets, Aprons & Civic Props**, and **Valais Trees & Foliage**. The entire packaged map—elevation grids, LEADR micro-normals, `3,168` destructible buildings, `116.8 km` of curbed streets, `12,362` civic props, and `6,500` LiDAR-placed trees—fits in **`104.7 MiB`** (`109,815,230` bytes) on disk.
+Building a playable `3,072 m × 3,072 m` recreation of Sion, Valais from swisstopo geospatial datasets combines a shared terrain-elevation base (`swissALTI3D` DEM, ortho imagery, and LiDAR micro-normals) with three coordinated city-asset tracks: **Buildings & Facades**, **Streets, Aprons & Civic Props**, and **Valais Trees & Foliage**. The entire packaged map (elevation grids, LEADR micro-normals, `3,168` destructible buildings, `116.8 km` of curbed streets, `12,362` civic props, and `6,500` LiDAR-placed trees) fits in **`104.7 MiB`** (`109,815,230` bytes) on disk.
 
 ![Elevated view over Sion Old Town crépi facades, Cathédrale spire, olive Late-Summer Valais trees, and terraced Clavau hillsides](../media/sion-oldtown-valais-trees.webp)
 
@@ -21,7 +21,7 @@ flowchart LR
 
 ## 1. Story-Partitioned CGA Buildings & Hillside DEM Grounding
 
-`tools/maps/sion/cga_builder.py` applies Computer Generated Architecture (CGA) shape rules to partition every `swissBUILDINGS3D 3.0` footprint into story-height wall bays across `245` populated `192 m` city tiles (`3,168` buildings, `43,500` structural zones). Each structural zone is an independent breakable building segment—ground plinth, story-height wall bay, interior floor slab, column, or roof section—tracked as one bit in a building's `uint64` damage mask:
+`tools/maps/sion/cga_builder.py` applies Computer Generated Architecture (CGA) shape rules to partition every `swissBUILDINGS3D 3.0` footprint into story-height wall bays across `245` populated `192 m` city tiles (`3,168` buildings, `43,500` structural zones). Each structural zone is an independent breakable building segment (ground plinth, story-height wall bay, interior floor slab, column, or roof section) tracked as one bit in a building's `uint64` damage mask:
 
 - **Cavity-seated slabs and clean exterior reveals:** Floor slabs sit inside the exterior wall cavity so exterior facades stay continuous without slab-seam bands or buried ground-floor windows. Upper stories carry `3,381` cantilevered concrete balconies and `2,772` overhanging roof eaves checked against live terrain clearance.
 - **District facade shaders:** Residential blocks in Old Town and central Sion render textured Swiss *crépi* plaster with recessed window reveals, pale stone sills, off-white casements, and closed or half-lowered *stores* (external louvered shutters). Vissigen apartment blocks use uniform board-formed concrete across every wall, while Ronquoz and SBB rail and industrial yards render corrugated steel walls over concrete dados with frosted clerestory bands and level roller doors.
@@ -69,6 +69,6 @@ Under clear night conditions, municipal lamps remain dark and Imperial floodligh
 | `streets_sion.rstr` + `tracks_sion.rdtk` + `props_sion.rdpr` | `3` binaries | `7.82` | `116.8 km` curbed streets/aprons, `3,992` tracks, `12,362` props |
 | `heightmap_outer.u16z` | `1` (`1537 × 1537`, `49.152 km`) | `2.69` | Outer Alpine valley horizon DEM |
 | `buildings_cga.bin` + manifests + metadata | `3` files | `2.13` | City catalog index, support DAGs, raw roof tables |
-| **Total (`assets/maps/sion/`)** | — | **`104.73`** | Full `3 km` arena + `49 km` Alpine ring |
+| **Total (`assets/maps/sion/`)** | - | **`104.73`** | Full `3 km` arena + `49 km` Alpine ring |
 
 See [Watertight CGA Destructible Sion City & Swisstopo Foliage](watertight-cga-sion-and-foliage.md) for the `uint64` support-mask fracture DAG and stationary VRAM index-patching pipeline.

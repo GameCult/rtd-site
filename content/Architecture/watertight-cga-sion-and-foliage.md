@@ -9,7 +9,7 @@ Sion packs `3,168` destructible multi-zone buildings (`29,011` structural zones)
 
 ## Watertight `RCGA v1` Destructible Sion Buildings & Landmarks
 
-Raw `swissBUILDINGS3D 3.0` data ships in cadastral geometry tiers—`LOD1` block extrusions and `LOD2` roofed architectural solids—whose raw exports contain open bottom faces, intersecting gable caps, and coplanar party walls that fail closed-volume fracture and produce thin collision slivers. Offline baker `cga_builder.py` applies a Computer Generated Architecture (CGA) shape grammar to extrude and partition every footprint into closed 2-manifold zone solids (`RCGA v1`), packing all `3,168` buildings (`29,011` structural zones) aligned to the `192 m` terrain and physics lattice:
+Raw `swissBUILDINGS3D 3.0` data ships in cadastral geometry tiers (`LOD1` block extrusions and `LOD2` roofed architectural solids) whose raw exports contain open bottom faces, intersecting gable caps, and coplanar party walls that fail closed-volume fracture and produce thin collision slivers. Offline baker `cga_builder.py` applies a Computer Generated Architecture (CGA) shape grammar to extrude and partition every footprint into closed 2-manifold zone solids (`RCGA v1`), packing all `3,168` buildings (`29,011` structural zones) aligned to the `192 m` terrain and physics lattice:
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
   DEST --> PHYS["Box3DPhysicsTileSync (Building Tiles 11_000+)"]
 ```
 
-Each building subdivides into at most `64` structural zones—ground wall bays, upper floor bays, interior slabs, columns, and roof sections—tracked via `uint64` `CollapsedMask` and `DamagedMask` bitfields (`29,011` zones city-wide). Every zone $z$ stores a static 64-bit `SupportMask[z]` naming the load-bearing zones beneath it. When shell or rocket fire breaks a wall bay, `SionCityDestructionState` collapses any dependent zone satisfying $(\text{SupportMask}[z]\ \&\ \sim\text{CollapsedMask}) = 0$, cascading unsupported upper bays and roofs while leaving intact interior slabs and columns standing.
+Each building subdivides into at most `64` structural zones (ground wall bays, upper floor bays, interior slabs, columns, and roof sections) tracked via `uint64` `CollapsedMask` and `DamagedMask` bitfields (`29,011` zones city-wide). Every zone $z$ stores a static 64-bit `SupportMask[z]` naming the load-bearing zones beneath it. When shell or rocket fire breaks a wall bay, `SionCityDestructionState` collapses any dependent zone satisfying $(\text{SupportMask}[z]\ \&\ \sim\text{CollapsedMask}) = 0$, cascading unsupported upper bays and roofs while leaving intact interior slabs and columns standing.
 
 Each collapse emits `BuildingFractureEvent` to peers within the `576 m` network relevance radius, spawns `DebrisSystem` masonry, updates `Box3DPhysicsTileSync` (`stableId 11_000+`), and stamps `TerrainBrushKind.Rubble` onto `TerrainField`. Destruction scars persist between matches inside `CultCache` (GameCult's persistent MessagePack cache) via `ArenaScarLedger` (the shared match-to-match scar log) and clear cleanly when buildings reset or repair.
 

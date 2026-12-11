@@ -67,7 +67,7 @@ In the lower-left schematic panel, `InventoryGridControl` pairs a stateless inte
 
 ## Target Paperdoll, Ballistic Lead Pips & Weapon Groups
 
-`HbGpuCanvas` renders the live combat HUD additions—target lock boxes, the top-center enemy armor paperdoll (`FlagSolidRect` quads), ballistic lead pips, and the right-rail `WEAPONS [G1-G6]` matrix—inside the same single `DrawListDraw` call at `0 B/frame` steady-state HUD GC.
+`HbGpuCanvas` renders the live combat HUD additions: target lock boxes, the top-center enemy armor paperdoll (`FlagSolidRect` quads), ballistic lead pips, and the right-rail `WEAPONS [G1-G6]` matrix, all inside the same single `DrawListDraw` call at `0 B/frame` steady-state HUD GC.
 
 ![Top-center enemy armor paperdoll, ballistic lead pip, and G1-G6 weapon group matrix rendered inside the single-draw-call Vulkan HUD](../media/target-paperdoll-weapons.webp)
 
@@ -82,4 +82,4 @@ In the lower-left schematic panel, `InventoryGridControl` pairs a stateless inte
 
 ## Planned Migration Off Godot Modal Controls
 
-Pre-match menu screens (`MainMenu`, `LobbyScreen`, `ServerBrowser`, `SettingsOverlay`—detailed under [lighting and live graphics controls](sdfgi-lighting-and-volumetrics.md#blast-advection-rtd_flow_field--live-graphics-settings)—and the `[F9]` network debug panel) rely on Godot `Control` nodes styled through `ImperialChrome` and `panel_chrome.gdshader`. Upcoming UI work migrates those modal panels and text inputs into `Thing 2`, GameCult's in-house layout library, rendering them through `HbGpuCanvas` onto one unified pipeline.
+Pre-match menu screens (`MainMenu`, `LobbyScreen`, `ServerBrowser`, `SettingsOverlay`, detailed under [lighting and live graphics controls](sdfgi-lighting-and-volumetrics.md#blast-advection-rtd_flow_field--live-graphics-settings), and the `[F9]` network debug panel) rely on Godot `Control` nodes styled through `ImperialChrome` and `panel_chrome.gdshader`. Upcoming UI work migrates those modal panels and text inputs into `Thing 2`, GameCult's in-house layout library, rendering them through `HbGpuCanvas` onto one unified pipeline.

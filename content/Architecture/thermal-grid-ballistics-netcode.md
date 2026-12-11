@@ -3,7 +3,7 @@ title: Thermal Grid Chassis, Ballistics & Netcode (CultNet + Ymir)
 description: Conductive 2D chassis thermal grids, cell-level armor stripping, multi-stage ordnance graphs, LOS homing missiles, Kill-Shot Cam, fog-of-war IBotBrain AI, 16-thread ArenaBench, 60 Hz Ymir.Box3D physics, and CultNet ProtocolVersion 2.
 ---
 
-Hitpoint pools treat a vehicle as one number until it explodes. *Rust to Dust* simulates every hull as a conductive 2D grid of armor cells and hardpoint rectangles, ties weapon fire and impacts directly to local cell temperature, and replicates combat state and terrain deformation across `CultNet`—GameCult's UDP networking stack—under a `1,152 B` unreliable datagram cap.
+Hitpoint pools treat a vehicle as one number until it explodes. *Rust to Dust* simulates every hull as a conductive 2D grid of armor cells and hardpoint rectangles, ties weapon fire and impacts directly to local cell temperature, and replicates combat state and terrain deformation across `CultNet` (GameCult's UDP networking stack) under a `1,152 B` unreliable datagram cap.
 
 ## Conductive 2D Chassis Grids
 
@@ -31,7 +31,7 @@ A mounted weapon, engine, or radiator remains functional while at least one cell
 
 ## Multi-Stage `OrdnanceGraph` & `60 Hz` `Ymir.Box3D` Physics
 
-`OrdnanceGraph` models hitscan beams, ballistic shells, rocket-boosted salvos, homing missiles, loitering laser drones, and stationary mines as directed trees (`OrdnanceNodeDef`). Nodes attach `WhileAlive` periodic pulse emitters and up to six trigger conditions (`Impact`, `Timeout`, `Altitude`, `Proximity`, `StageElapsed`, `Apex`) driving `Detonate`, `Split`, `Transition`, or `Fizzle` outcomes—for example, a sabot carrier splitting into homing sub-munitions at apex or an airburst flak shell detonating on proximity.
+`OrdnanceGraph` models hitscan beams, ballistic shells, rocket-boosted salvos, homing missiles, loitering laser drones, and stationary mines as directed trees (`OrdnanceNodeDef`). Nodes attach `WhileAlive` periodic pulse emitters and up to six trigger conditions (`Impact`, `Timeout`, `Altitude`, `Proximity`, `StageElapsed`, `Apex`) driving `Detonate`, `Split`, `Transition`, or `Fizzle` outcomes; for example, a sabot carrier splitting into homing sub-munitions at apex or an airburst flak shell detonating on proximity.
 
 At load or weapon-generation time, `OrdnanceGraphValidator.ValidateAndFlatten` rejects cyclic graphs and non-finite fields, enforces a maximum tree depth of `4` and `<= 16` peak sub-spawns per shot, and flattens the tree into `<= 32` indexed nodes so `OrdnanceRuntime` steps projectiles in flat arrays with zero runtime recursion or heap allocation. Server `ArenaSession` owns the authoritative `60 Hz` `Ymir.Box3D` simulation (GameCult's custom native rigid-body physics library; `Box3DSoaWorld`, capacity `1024`), calling `Box3DPhysicsTileSync.EnsureTilesAlongRay` to page in `192 m` terrain tiles along raycasts before `CastRayClosest`.
 

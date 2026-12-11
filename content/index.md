@@ -11,7 +11,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
     <p>Twelve pilots drop from orbit into a destructible Swiss city. Strip guns off smoking wrecks and bolt them onto your mech mid-fight.</p>
-    <p style="margin-top: 0.75rem;">Earth wasn&rsquo;t conquered by force—the Empire arrived with trade desks, orbital infrastructure, and a buyout nobody could honestly refuse. Every resident of Sion walked away a millionaire while an alpine valley became prime-time programming for an off-world audience whose idioms and commentators a human generation now quotes by heart. Nobody can reasonably argue the trade wasn&rsquo;t worth it, yet something irreplaceable drains away every season while Imperial crews quietly patch the trashed historic facades back together before the next broadcast.</p>
+    <p style="margin-top: 0.75rem;">Earth wasn&rsquo;t conquered by force; the Empire arrived with trade desks, orbital infrastructure, and a buyout nobody could honestly refuse. Every resident of Sion walked away a millionaire while an alpine valley became prime-time programming for an off-world audience whose idioms and commentators a human generation now quotes by heart. Nobody can reasonably argue the trade wasn&rsquo;t worth it, yet something irreplaceable drains away every season while Imperial crews quietly patch the trashed historic facades back together before the next broadcast.</p>
     <div class="rtd-hero-actions">
       <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/RustToDust/releases/download/v0.7.3/RustToDust-win64-v0.7.3.zip">DOWNLOAD WIN64 &middot; 258.3 MiB</a>
       <a class="rtd-btn" href="https://gamecult.itch.io/rtd">GET ON ITCH.IO</a>
@@ -113,7 +113,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
     </div>
     <figcaption class="rtd-reel-bar">
       <span class="rtd-reel-kicker">LIVE SION WEATHER</span>
-      <p class="rtd-reel-line">Real-time weather pulled from Sion, Switzerland—use Alpine fog and passing storms to flank heavier walkers unseen.</p>
+      <p class="rtd-reel-line">Real-time weather pulled from Sion, Switzerland. Use Alpine fog and passing storms to flank heavier walkers unseen.</p>
     </figcaption>
   </figure>
 

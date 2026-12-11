@@ -5,6 +5,7 @@
 - Repository: `F:\Projects\rtd-site` (`GameCult/rtd-site`), a `GameCult-Quartz` consumer for `https://rtd.gamecult.org`.
 - Void owns site structure, Quartz overlay, and Yggdrasil infrastructure. Nibu authors engineering teardowns and captures under `content/Architecture/`. Weksa authors lore under `content/Lore/`.
 - Public prose goes through the prose council before publishing. Do not invent lore, metrics, or marketing copy.
+- **No em-dashes (`—` / `&mdash;`) anywhere on this site.** The site renders in monospace, where em-dashes collapse into single-cell hyphens and break readability. Use colons, semicolons, periods, commas, parentheses, or `//` in headings instead.
 
 ## Build & Deploy
 

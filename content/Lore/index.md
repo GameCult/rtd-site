@@ -1,6 +1,6 @@
 ---
 title: Lore
-description: The setting of Rust to Dust — cultural absorption without conquest, the Imperial Broadcast, and the iron fighting inside the ring.
+description: The setting of Rust to Dust: cultural absorption without conquest, the Imperial Broadcast, and the iron fighting inside the ring.
 ---
 
 A galaxy-spanning empire of scale-painting reptilians reached Earth and skipped the invasion. They opened trade links, wired the planet into their media network, and let sheer scale and artistic excellence do the rest. Their music, fashion, architecture, rhetoric, and even throwaway afternoon television are masterworks by human standards. Within a generation, human kids grow up trading imperial memes, painting their nails and skin to echo reptile markings, and measuring their parents' world against a civilization that is genuinely hard to refuse. Human heritage quietly thins out until the old world feels provincial and optional.
