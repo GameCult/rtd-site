@@ -313,11 +313,6 @@
   }
 
   function mountLab(root) {
-    const prevCleanup = ACTIVE_CLEANUPS.get(root);
-    if (typeof prevCleanup === "function") {
-      prevCleanup();
-    }
-
     const canvas = root.querySelector("[data-dune-canvas]");
     const fallback = root.querySelector("[data-dune-fallback]");
     const compareOverlay = root.querySelector("[data-dune-compare-labels]");
