@@ -3,7 +3,7 @@ title: Architecture
 description: Engineering teardowns for Rust to Dust subsystems.
 ---
 
-Nine engineering teardowns covering *Rust to Dust* (`v0.6.0`, `11578d2`, protocol v5). The stack pairs upstream `Godot 4.7.2` (Forward+ Vulkan) and `HarfBuzz 15.2.0` (`hb-gpu` GPU-shaded glyph rendering) with GameCult's own libraries: `Ymir.Box3D` rigid-body physics, `CultNet` UDP networking, and `Thing` custom native menus.
+Eight engineering teardowns covering *Rust to Dust* (`v0.6.0`, `11578d2`, protocol v5). The stack pairs upstream `Godot 4.7.2` (Forward+ Vulkan) and `HarfBuzz 15.2.0` (`hb-gpu` GPU-shaded glyph rendering) with GameCult's own libraries: `Ymir.Box3D` rigid-body physics, `CultNet` UDP networking, and `Thing` custom native menus.
 
 ## Subsystems
 
@@ -15,4 +15,3 @@ Nine engineering teardowns covering *Rust to Dust* (`v0.6.0`, `11578d2`, protoco
 6. **[Thermal Grid Chassis, Ballistics & Netcode (`CultNet` + `Ymir.Box3D`)](thermal-grid-ballistics-netcode.md)**: Simulates conductive 2D chassis heat grids, localized armor stripping, and multi-stage ordnance under a `1,152 B` UDP snapshot cap with client-side prediction.
 7. **[Upright Mech Walkers (`Ymir.Box3D`)](upright-mech-walkers.md)**: Drives all `7` bipedal and quadruped walkers from one shared geometry specification on upright physics capsules with 3D foot reach.
 8. **[Watertight Shape-Grammar Sion City & swisstopo Foliage](watertight-cga-sion-and-foliage.md)**: Fractures pre-partitioned shape-grammar (CGA) Sion buildings in place via a `uint64` support-mask graph and stationary VRAM index patching (`0.006–0.017 ms` per breach), alongside blast-reactive swisstopo foliage.
-9. **[Procedural Erg & Reg Dunes via Simplex Gradient Collision](simplex-gradient-collision-dunes.md)**: Replaces flat-topped ridged simplex noise via two compact single-pass modifications to 2D simplex evaluation: wind-biased analytical crest modulation (erg) and intra-cell vertex ramp collisions (reg), paired with an interactive WebGL prototype.
