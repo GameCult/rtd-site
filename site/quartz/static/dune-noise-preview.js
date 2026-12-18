@@ -1,6 +1,13 @@
 (() => {
   const ROOT_SELECTOR = "[data-dune-lab]";
-  const ACTIVE_CLEANUPS = new WeakMap();
+  const ACTIVE_CLEANUPS = new Set();
+
+  function drainCleanups() {
+    for (const cleanup of Array.from(ACTIVE_CLEANUPS)) {
+      ACTIVE_CLEANUPS.delete(cleanup);
+      cleanup();
+    }
+  }
 
   const DEFAULTS = {
     mode: 0, // 0: 2x2 compare, 1: baseline, 2: wind-biased erg, 3: reg 1-oct, 4: reg 2-oct, 5: erg<->reg blend
@@ -33,7 +40,11 @@
   `;
 
   const FRAG_SRC = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
+    #else
+    precision mediump float;
+    #endif
 
     varying vec2 v_uv;
 
@@ -578,7 +589,7 @@
     syncUI();
     scheduleRender();
 
-    ACTIVE_CLEANUPS.set(root, () => {
+    const cleanup = () => {
       destroyed = true;
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
@@ -603,20 +614,35 @@
 
       gl.deleteBuffer(quadBuffer);
       gl.deleteProgram(program);
-    });
+    };
+
+    ACTIVE_CLEANUPS.add(cleanup);
+    if (typeof window.addCleanup === "function") {
+      window.addCleanup(() => {
+        if (ACTIVE_CLEANUPS.delete(cleanup)) {
+          cleanup();
+        }
+      });
+    }
   }
 
   function mountAll() {
+    drainCleanups();
     const roots = document.querySelectorAll(ROOT_SELECTOR);
     for (const root of roots) {
       mountLab(root);
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountAll);
+  if (!window.__rtdDuneNoiseNavBound) {
+    window.__rtdDuneNoiseNavBound = true;
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountAll);
+    } else {
+      mountAll();
+    }
+    document.addEventListener("nav", mountAll);
   } else {
     mountAll();
   }
-  document.addEventListener("nav", mountAll);
 })();

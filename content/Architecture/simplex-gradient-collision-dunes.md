@@ -1,11 +1,11 @@
 ---
 title: Procedural Erg & Reg Dunes via Simplex Gradient Collision
-description: Replacing flat-topped ridged simplex noise with wind-biased analytical crest modulation (Erg) and intra-cell gradient-collision roofs (Reg) in ~15 lines of GLSL/C#.
+description: Replacing flat-topped ridged simplex noise via two compact single-pass modifications to 2D simplex evaluation: wind-biased analytical crest modulation (Erg) and intra-cell gradient-collision roofs (Reg).
 ---
 
 Standard ridged simplex noise (`pow(1.0 - abs(snoise(p)), k)`) fails quickly on desert terrain. Because 2D simplex gradients point uniformly around the circle, the zero-crossings (`n = 0`) form meandering closed loops that look like coiled snakes under low sun. Worse, `1.0 - |n|` equals `1.0` everywhere along `n = 0`, clamping every ridge crest across the map to the same flat ceiling.
 
-To generate both deep-sand transverse dune fields (erg) and shallow-sand hummock flats (reg) across *Rust to Dust*'s `1,536 m × 1,536 m` Desert sector without shipping baked heightmaps, we replace isotropic ridged noise with two single-pass modifications to 2D simplex evaluation: wind-biased analytical derivative modulation for erg ridges, and pairwise vertex ramp collisions inside each simplex triangle for reg mounds. Both share exact CPU/GPU math so `Ymir.Box3D` collision heightfields and GPU terrain shaders stay synchronized without extra texture memory.
+To model both deep-sand transverse dune fields (erg) and shallow-sand hummock flats (reg) across *Rust to Dust*'s `3,072 m × 3,072 m` Desert sector, we replace isotropic ridged noise with two compact single-pass modifications to 2D simplex evaluation: wind-biased analytical derivative modulation for erg ridges, and pairwise vertex ramp collisions inside each simplex triangle for reg mounds. The interactive WebGL prototype below evaluates these functions per pixel; in the shipped terrain pipeline, the same deterministic floating-point routines mirror across GLSL compute baking and C# `TerrainField` generation for `Ymir.Box3D` collision tiles.
 
 <div class="rtd-dune-lab" data-dune-lab>
   <div class="rtd-dune-header">
@@ -88,13 +88,13 @@ $$h_{\text{base}}(p) = \left(1 - |n(p)|\right)^k, \qquad k = 1.65$$
 two structural defects appear immediately under oblique hillshading:
 
 1. **Closed-loop isolines:** Isotropic gradient angles scatter zero-crossings (`n = 0`) in every direction, so ridges bend into closed rings and meandering loops instead of organizing perpendicular to prevailing wind.
-2. **Flat `1.0` crest ceiling:** Along every point on `n = 0`, `1 - |n|` evaluates to `1.0` regardless of whether surrounding gradients are steep or nearly flat. Peak elevation never drops at saddles or ends of slipfaces (`crest_top8pct_std = 0.0280`, `p99 = 0.988`).
+2. **Flat `1.0` crest ceiling:** Along every point on `n = 0`, `1 - |n|` evaluates to `1.0` regardless of whether surrounding gradients are steep or nearly flat. Peak elevation never drops at saddles or ends of slipfaces (`crest_top8pct_std = 0.0280`, where `crest_top8pct_std` is the standard deviation of the highest 8% of height samples on the grid, and `p99 = 0.988`).
 
-Anisotropic domain scaling alone stretches the loops along one axis without breaking their closed topology or introducing crest height variation.
+Anisotropic domain scaling alone stretches the loops along one axis while leaving their closed topology and uniform crest ceiling intact.
 
 ## Wind-Biased Gradients & Analytical `|∂n/∂w|` Modulation (Erg)
 
-Real transverse erg dunes align perpendicular to wind while still splitting at Y-junctions where slipfaces merge or terminate. Instead of sampling gradients uniformly on `[0, 2π)`, each lattice vertex hash `h` picks a sign toward `+w` or `-w` (`±π/2` when wind blows along `Y`) plus bounded angular jitter controlled by `windBias`:
+Real transverse erg dunes align perpendicular to wind while still splitting at Y-junctions where slipfaces merge or terminate. Each lattice vertex hash `h` picks a sign toward `+w` or `-w` (`±π/2` when wind blows along `Y`) plus bounded angular jitter controlled by `windBias`:
 
 ```glsl
 vec2 gradFromHash(float h, float windBias) {
@@ -111,11 +111,11 @@ vec2 gradFromHash(float h, float windBias) {
 
 Constraining gradients toward `±w` forces consecutive lattice rows with opposite signs to form parallel transverse crests while preserving natural Y-junction bifurcations whenever neighboring triangle corners share the same sign.
 
-To remove the flat `1.0` crest ceiling without a second noise pass, we take the analytical wind-aligned directional derivative `∂n/∂w` (`dn/dy` for `+Y` wind) directly from the simplex sum:
+We remove the flat `1.0` crest ceiling inside the same simplex pass by taking the analytical wind-aligned directional derivative `∂n/∂w` (`dn/dy` for `+Y` wind) directly from the simplex sum:
 
 $$\frac{\partial n}{\partial y} = 70 \sum_{i=0}^{2} \left( -8\, t_i^3 y_i d_i + t_i^4 g_{i,y} \right), \qquad t_i = \max(0, 0.5 - \|p_i\|^2)$$
 
-Multiplying the ridge by normalized `|∂n/∂w|` concentrates sand mass where opposing windward/leeward slopes converge steeply and smoothly tapers crests down to zero at saddles where `∂n/∂w -> 0`:
+Here `pw` is the domain-warped sample coordinate (`p + vec2(0.25, 0.20) * tw.n`), and `SimplexCell` bundles the single-pass simplex outputs: `n` (scalar value), `dny` (wind-aligned derivative `∂n/∂y`), `w0..w2` (quartic weights $t_i^4$), `d0..d2` (signed vertex ramps), and `g01..g20` (pairwise corner gradient dot products). Multiplying the ridge by normalized `|∂n/∂w|` concentrates sand mass where opposing windward and leeward slopes converge steeply; the `0.15` floor inside `(0.15 + 0.85 * gradMod)` tapers saddles down to a low connecting ridge (~`0.12` normalized) rather than cutting crests all the way to `0`:
 
 ```glsl
 float evalErg(vec2 pw, float windBias, float crestCurve) {
@@ -126,17 +126,17 @@ float evalErg(vec2 pw, float windBias, float crestCurve) {
 }
 ```
 
-Top-8% crest standard deviation rises nearly threefold from `0.0280` to `0.0812`, while median elevation drops from `0.444` to `0.201` as flat interdune troughs open between ridges.
+The constants `(ridge - 0.135) / 0.865` (in baseline) and `(h - 0.02) / 1.12` (in `evalErg`) are reference-field min-max normalizations mapping raw heights into `[0, 1]`. Top-8% crest standard deviation rises nearly threefold from `0.0280` to `0.0812`, while median elevation drops from `0.444` to `0.201` as flat interdune troughs open between ridges.
 
 ## Simplex Cell Gradient-Collision Noise (Reg)
 
-Shallow desert flats (reg) lack enough loose sand to build continuous transverse ridges; wind piles sand into separated crescentic mounds and irregular hummocks separated by exposed gravel pans.
+Shallow desert flats (reg) lack enough loose sand to build continuous transverse ridges; wind piles sand into isolated crescentic mounds and irregular hummocks broken up by exposed gravel pans.
 
-Rather than inverting a smooth scalar field with `1 - |n|`, we can collide the signed linear ramps already computed inside each 2D simplex triangle. Every simplex cell has three corners `i ∈ {0, 1, 2}`, each with radial weight `w_i = t_i^4` and signed ramp `d_i = dot(g_i, x - v_i)`. For each corner pair `(i, j)`:
+Colliding the signed linear ramps already computed inside each 2D simplex triangle builds these mounds directly from vertex interactions. Every simplex cell has three corners $i \in \{0, 1, 2\}$, each with radial weight $w_i = t_i^4$ and signed ramp $d_i = g_i \cdot (x - v_i)$. For each corner pair $(i, j)$:
 
 - `opp_ij = clamp(0.5 * (1.0 - dot(g_i, g_j)), 0.0, 1.0)` measures how directly the two vertex gradients oppose each other (`1.0` for head-on collision, `0.0` when parallel).
-- `max(0.0, min(0.45 + d_i, 0.45 + d_j))` forms a sharp `C^0` roof along the bisector `d_i == d_j` where the two ramps intersect.
-- Multiplying by `sqrt(w_i * w_j)` forces every pair's contribution to zero on the opposite triangle edge (`w_i = 0` or `w_j = 0`), preserving `C^0` continuity across simplex cell boundaries with zero edge seams.
+- `max(0.0, min(0.45 + d_i, 0.45 + d_j))` forms a sharp $C^0$ roof along the bisector $d_i = d_j$ where the two ramps intersect; the `0.45` bias shifts negative dot-product ramps above zero inside the cell so opposing pairs meet at positive height.
+- Multiplying by `sqrt(w_i * w_j)` forces every pair's contribution to zero on the opposite triangle edge ($w_i = 0$ or $w_j = 0$), preserving $C^0$ continuity across simplex cell boundaries with zero edge seams.
 
 ```glsl
 float cellCollision(vec2 pw, float windBias) {
@@ -150,9 +150,17 @@ float cellCollision(vec2 pw, float windBias) {
   float r20 = max(0.0, min(0.45 + c.d2, 0.45 + c.d0)) * opp20 * sqrt(c.w2 * c.w0 + 1e-9);
   return r01 + r12 + r20;
 }
+
+float evalReg2(vec2 pw, float windBias, float crestCurve) {
+  float bias2 = max(0.0, windBias - 0.05);
+  float raw = cellCollision(pw, windBias) +
+    0.28 * cellCollision(pw * vec2(1.9, 2.1) + vec2(5.1, 3.7), bias2);
+  float h = clamp(raw * 80.0, 0.0, 1.0);
+  return h > 0.0 ? pow(h, crestCurve / 1.65) : 0.0;
+}
 ```
 
-One octave creates isolated mounds over broad level pans (`p50 = 0.021`, `crest_top8pct_std = 0.1097`). Adding a second higher-frequency octave (`+ 0.28 * cellCollision(pw * vec2(1.9, 2.1) + vec2(5.1, 3.7), windBias - 0.05)`) breaks single-scale cell spacing into wind-aligned hummock clusters with secondary windward ripples (`p50 = 0.070`, `crest_top8pct_std = 0.1008`).
+One octave creates isolated mounds over broad level pans (`p50 = 0.021`, `crest_top8pct_std = 0.1097`). In `evalReg2`, adding a second higher-frequency octave with `bias2 = max(0.0, windBias - 0.05)` breaks single-scale cell spacing into wind-aligned hummock clusters (`p50 = 0.070`, `crest_top8pct_std = 0.1008`). Multiplying the raw sum by `80.0` normalizes the quartic-weighted cell product (`t^4 <= 0.0625`) into `[0, 1]` so `evalReg2` matches `evalErg` amplitude before applying `crestCurve / 1.65`.
 
 ## Quantitative Comparison (`512 × 512` Reference Grid)
 
@@ -167,7 +175,7 @@ Measured over the `6.0 × 14.0` domain-warped reference field (`crestCurve = 1.6
 
 ## Erg ↔ Reg Sand-Depth Blending & CPU/GPU Parity
 
-In practice, desert sectors transition between deep sand basins and wind-scoured flats. Evaluating a low-frequency simplex mask biased by local sand depth blends `evalReg2` into `evalErg` in ~15 lines of arithmetic:
+In practice, desert sectors transition between deep sand basins and wind-scoured flats. Evaluating a low-frequency simplex mask biased by local sand depth blends `evalReg2` into `evalErg` in an 8-line `evalBlend` function:
 
 ```glsl
 float evalBlend(vec2 pw, float windBias, float sandDepth, float crestCurve) {
@@ -179,4 +187,4 @@ float evalBlend(vec2 pw, float windBias, float sandDepth, float crestCurve) {
 }
 ```
 
-Raising `erg` by a `0.08` floor offset relative to `reg` reflects accumulated sand volume inside deep basins so dune trains step slightly up from exposed pavement. Because every step uses deterministic 2D lattice hashing, trig/polynomial arithmetic, and closed-form simplex terms, the exact same routine compiles cleanly in both GLSL compute/fragment shaders and server-side C# `TerrainField` generation for `Ymir.Box3D` collision tiles.
+Raising `erg` by a `0.08` floor offset relative to `reg` reflects accumulated sand volume inside deep basins so dune trains step slightly up from exposed pavement. Because every stage uses deterministic 2D lattice hashing, trig/polynomial arithmetic, and closed-form simplex terms, single-precision `float` evaluation mirrors closely between GLSL tile baking (`terrain_tile_bake.glsl`) and server-side C# `TerrainField` generation for `Ymir.Box3D` collision tiles well within physics collision tolerance (modulo small driver differences in transcendental `sin`/`cos`/`pow` rounding across Vulkan GPUs).
