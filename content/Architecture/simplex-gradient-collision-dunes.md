@@ -1,6 +1,6 @@
 ---
 title: Procedural Erg & Reg Dunes via Simplex Gradient Collision
-description: Replacing flat-topped ridged simplex noise via two compact single-pass modifications to 2D simplex evaluation: wind-biased analytical crest modulation (Erg) and intra-cell gradient-collision roofs (Reg).
+description: "Replacing flat-topped ridged simplex noise via two compact single-pass modifications to 2D simplex evaluation: wind-biased analytical crest modulation (Erg) and intra-cell gradient-collision roofs (Reg)."
 ---
 
 Standard ridged simplex noise (`pow(1.0 - abs(snoise(p)), k)`) fails quickly on desert terrain. Because 2D simplex gradients point uniformly around the circle, the zero-crossings (`n = 0`) form meandering closed loops that look like coiled snakes under low sun. Worse, `1.0 - |n|` equals `1.0` everywhere along `n = 0`, clamping every ridge crest across the map to the same flat ceiling.
