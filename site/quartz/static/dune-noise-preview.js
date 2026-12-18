@@ -172,29 +172,23 @@
       return clamp((h - 0.02) / 1.12, 0.0, 1.0);
     }
 
-    float cellCollision(vec2 pw, float windBias) {
-      SimplexCell c = simplexCell(pw, windBias);
-      float opp01 = clamp(0.5 * (1.0 - c.g01), 0.0, 1.0);
-      float opp12 = clamp(0.5 * (1.0 - c.g12), 0.0, 1.0);
-      float opp20 = clamp(0.5 * (1.0 - c.g20), 0.0, 1.0);
-
-      float r01 = max(0.0, min(0.45 + c.d0, 0.45 + c.d1)) * opp01 * sqrt(c.w0 * c.w1 + 1e-9);
-      float r12 = max(0.0, min(0.45 + c.d1, 0.45 + c.d2)) * opp12 * sqrt(c.w1 * c.w2 + 1e-9);
-      float r20 = max(0.0, min(0.45 + c.d2, 0.45 + c.d0)) * opp20 * sqrt(c.w2 * c.w0 + 1e-9);
-      return r01 + r12 + r20;
+    float posLobeMound(vec2 pw, float windBias, float skew) {
+      SimplexCell c0 = simplexCell(pw, windBias);
+      SimplexCell c1 = simplexCell(pw + vec2(0.0, skew * c0.n), windBias);
+      return max(0.0, c1.n);
     }
 
     float evalReg1(vec2 pw, float windBias, float crestCurve) {
-      float h = clamp(cellCollision(pw, windBias) * 92.0, 0.0, 1.0);
-      return h > 0.0 ? pow(h, crestCurve / 1.65) : 0.0;
+      float h = clamp(posLobeMound(pw, windBias, 0.22), 0.0, 1.0);
+      return h > 0.0 ? pow(h, 1.25 * (crestCurve / 1.65)) : 0.0;
     }
 
     float evalReg2(vec2 pw, float windBias, float crestCurve) {
-      float bias2 = max(0.0, windBias - 0.05);
-      float raw = cellCollision(pw, windBias) +
-        0.28 * cellCollision(pw * vec2(1.9, 2.1) + vec2(5.1, 3.7), bias2);
-      float h = clamp(raw * 80.0, 0.0, 1.0);
-      return h > 0.0 ? pow(h, crestCurve / 1.65) : 0.0;
+      float bias2 = max(0.0, windBias - 0.10);
+      float m1 = evalReg1(pw, windBias, crestCurve);
+      float h2 = clamp(posLobeMound(pw * vec2(1.85, 1.95) + vec2(5.1, 3.7), bias2, 0.18), 0.0, 1.0);
+      float m2 = h2 > 0.0 ? pow(h2, 1.35 * (crestCurve / 1.65)) : 0.0;
+      return clamp((m1 + 0.35 * m2) / 1.28, 0.0, 1.0);
     }
 
     float evalBlend(vec2 pw, float windBias, float sandDepth, float crestCurve) {

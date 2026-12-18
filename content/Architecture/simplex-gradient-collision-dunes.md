@@ -16,8 +16,8 @@ To model both deep-sand transverse dune fields (erg) and shallow-sand hummock fl
     <button type="button" class="rtd-dune-mode-btn is-active" data-dune-mode="0" aria-pressed="true">2×2 Compare</button>
     <button type="button" class="rtd-dune-mode-btn" data-dune-mode="1" aria-pressed="false">Baseline Ridged</button>
     <button type="button" class="rtd-dune-mode-btn" data-dune-mode="2" aria-pressed="false">Wind-Biased Erg</button>
-    <button type="button" class="rtd-dune-mode-btn" data-dune-mode="3" aria-pressed="false">Cell-Collision Reg (1-Oct)</button>
-    <button type="button" class="rtd-dune-mode-btn" data-dune-mode="4" aria-pressed="false">Cell-Collision Reg (2-Oct)</button>
+    <button type="button" class="rtd-dune-mode-btn" data-dune-mode="3" aria-pressed="false">Pos-Lobe Asym Reg (1-Oct)</button>
+    <button type="button" class="rtd-dune-mode-btn" data-dune-mode="4" aria-pressed="false">Pos-Lobe Asym Reg (2-Oct)</button>
     <button type="button" class="rtd-dune-mode-btn" data-dune-mode="5" aria-pressed="false">Erg ↔ Reg Blend</button>
   </div>
   <div class="rtd-dune-viewport">
@@ -25,8 +25,8 @@ To model both deep-sand transverse dune fields (erg) and shallow-sand hummock fl
     <div class="rtd-dune-compare-labels" data-dune-compare-labels aria-hidden="true">
       <span class="rtd-dune-quad-tag">01 // BASELINE RIDGED</span>
       <span class="rtd-dune-quad-tag">02 // WIND-BIASED ERG</span>
-      <span class="rtd-dune-quad-tag">03 // CELL-COLLISION REG (1-OCT)</span>
-      <span class="rtd-dune-quad-tag">04 // CELL-COLLISION REG (2-OCT)</span>
+      <span class="rtd-dune-quad-tag">03 // POS-LOBE ASYM REG (1-OCT)</span>
+      <span class="rtd-dune-quad-tag">04 // POS-LOBE ASYM REG (2-OCT)</span>
     </div>
     <div class="rtd-dune-fallback" data-dune-fallback hidden>
       WebGL is unavailable in this browser context. The GLSL formulations and reference percentiles for all four modes are documented below.
