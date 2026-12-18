@@ -1030,3 +1030,221 @@ ul.toc-content.overflow > li > a.in-view {
     white-space: nowrap;
   }
 }
+
+/* Interactive Dune Noise WebGL Lab */
+.rtd-dune-lab {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--rtd-border);
+  background: var(--rtd-ground);
+}
+
+.rtd-dune-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--rtd-border);
+  background: var(--rtd-plate-inner);
+  color: var(--rtd-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rtd-dune-telemetry {
+  color: var(--rtd-cyan);
+}
+
+.rtd-dune-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--rtd-border);
+  background: var(--rtd-plate);
+}
+
+.rtd-dune-mode-btn {
+  flex: 1 1 auto;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-right: 1px solid var(--rtd-border);
+  border-top: 2px solid transparent;
+  background: transparent;
+  color: var(--rtd-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rtd-dune-mode-btn:last-child {
+  border-right: 0;
+}
+
+.rtd-dune-mode-btn:hover,
+.rtd-dune-mode-btn:focus-visible {
+  background: var(--rtd-plate-inner);
+  color: var(--rtd-olive);
+}
+
+.rtd-dune-mode-btn.is-active {
+  background: var(--rtd-plate-inner);
+  border-top-color: var(--rtd-orange);
+  color: var(--rtd-orange);
+}
+
+.rtd-dune-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 320px;
+  max-height: 620px;
+  background: #14120f;
+  overflow: hidden;
+}
+
+.rtd-dune-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.rtd-dune-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.rtd-dune-compare-labels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.rtd-dune-compare-labels[hidden] {
+  display: none;
+}
+
+.rtd-dune-quad-tag {
+  align-self: start;
+  justify-self: start;
+  margin: 0.45rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--rtd-border);
+  background: rgba(13, 16, 13, 0.84);
+  color: var(--rtd-ink);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rtd-dune-fallback {
+  padding: 1.5rem;
+  color: var(--rtd-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.rtd-dune-fallback[hidden] {
+  display: none;
+}
+
+.rtd-dune-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.85rem 1.15rem;
+  padding: 0.95rem;
+  border-top: 1px solid var(--rtd-border);
+  background: var(--rtd-plate);
+}
+
+.rtd-dune-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rtd-dune-control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rtd-dune-control-head label {
+  color: var(--rtd-ink);
+  font-weight: 600;
+}
+
+.rtd-dune-readout {
+  color: var(--rtd-cyan);
+  font-weight: 600;
+}
+
+.rtd-dune-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--rtd-orange);
+  cursor: pointer;
+}
+
+.rtd-dune-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid var(--rtd-border);
+  background: var(--rtd-plate-inner);
+  color: var(--rtd-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.rtd-dune-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rtd-dune-action-btn {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--rtd-border);
+  background: var(--rtd-plate);
+  color: var(--rtd-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rtd-dune-action-btn:hover,
+.rtd-dune-action-btn:focus-visible {
+  border-color: var(--rtd-cyan);
+  color: var(--rtd-cyan);
+}
+
+@media (max-width: 720px) {
+  .rtd-dune-viewport {
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+  }
+
+  .rtd-dune-mode-btn {
+    border-right: 0;
+    border-bottom: 1px solid var(--rtd-border);
+    flex: 1 1 50%;
+  }
+}
