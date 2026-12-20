@@ -6,18 +6,18 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
 <section class="rtd-hero">
   <div class="rtd-hero-rail">
     <span>SION SECTOR // 46.2331N 7.3606E</span>
-    <span>v0.8.3 // 466bddd</span>
+    <span>v0.8.4 // 4bc5da3</span>
   </div>
   <div class="rtd-hero-copy">
     <h1>RUST TO DUST</h1>
     <p>Twelve pilots drop from orbit into a destructible Swiss city. Strip guns off smoking wrecks and bolt them onto your mech mid-fight.</p>
     <p style="margin-top: 0.75rem;">Earth wasn&rsquo;t conquered by force; the Empire arrived with trade desks, orbital infrastructure, and a buyout nobody could honestly refuse. Every resident of Sion walked away a millionaire while an alpine valley became prime-time programming for an off-world audience whose idioms and commentators a human generation now quotes by heart. Nobody can reasonably argue the trade wasn&rsquo;t worth it, yet something irreplaceable drains away every season while Imperial crews quietly patch the trashed historic facades back together before the next broadcast.</p>
     <div class="rtd-hero-actions">
-      <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/RustToDust/releases/download/v0.8.3/RustToDust-win64-v0.8.3.zip">DOWNLOAD WIN64 &middot; 258.0 MiB</a>
+      <a class="rtd-btn rtd-btn-primary" href="https://github.com/GameCult/RustToDust/releases/download/v0.8.4/RustToDust-win64-v0.8.4.zip">DOWNLOAD WIN64 &middot; 350.7 MiB</a>
       <a class="rtd-btn" href="https://gamecult.itch.io/rtd">GET ON ITCH.IO</a>
       <a class="rtd-btn" href="https://bifrost.gamecult.org/invite#C5GiKezvjgP45DBjZe75Oax9cT4oU1shEH9sGALBerU">JOIN #RTD CHAT</a>
-      <a class="rtd-btn" href="https://github.com/GameCult/RustToDust/releases/tag/v0.8.3">RELEASE NOTES // v0.8.3</a>
-      <a class="rtd-btn" href="https://github.com/GameCult/RustToDust/releases/download/v0.8.3/SHA256SUMS.txt">SHA256SUMS</a>
+      <a class="rtd-btn" href="https://github.com/GameCult/RustToDust/releases/tag/v0.8.4">RELEASE NOTES // v0.8.4</a>
+      <a class="rtd-btn" href="https://github.com/GameCult/RustToDust/releases/download/v0.8.4/SHA256SUMS.txt">SHA256SUMS</a>
     </div>
     <p class="rtd-hero-hint">Unzip -> <code>RustToDust.exe</code> -> Drop in.</p>
   </div>
@@ -150,7 +150,7 @@ description: Twelve-player orbital-drop mech combat across a destructible Swiss 
   <a class="rtd-index-card" href="https://github.com/GameCult/RustToDust/releases">
     <span class="rtd-index-kicker">04 // RELEASES</span>
     <span class="rtd-index-title">Win64 Builds</span>
-    <span class="rtd-index-desc">Win64 v0.8.3 downloads, changelogs, and SHA-256 checksums.</span>
+    <span class="rtd-index-desc">Win64 v0.8.4 downloads, changelogs, and SHA-256 checksums: Sion rebuild with Val&egrave;re &amp; Tourbillon castles, 5-kit Brickmap DDA + occlusion culling, Sierra water, slow-mo VFX, walker gait &amp; crosshair fixes.</span>
     <span class="rtd-index-cue">OPEN GITHUB -&gt;</span>
   </a>
 </div>
